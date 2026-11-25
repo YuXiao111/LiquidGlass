@@ -125,6 +125,8 @@
 
                     <!--液体玻璃 ListView：GridView 多列表格视图-->
                     <control:LiquidGlassListView BackdropVisual="{Binding ElementName=ContentRoot}"
+                                                 ItemsSource="{Binding GlassRows}"
+                                                 SelectedIndex="1"
                                                  Margin="0,16,0,0">
                         <ListView.View>
                             <GridView ColumnHeaderContainerStyle="{StaticResource LiquidGlassColumnHeaderStyle}">
@@ -139,27 +141,6 @@
                                                 Width="160" />
                             </GridView>
                         </ListView.View>
-                        <control:LiquidGlassListViewItem>
-                            <control:LiquidGlassListViewItem.Content>
-                                <local:GlassRow Col1="1"
-                                                Col2="Name1"
-                                                Col3="Remark1" />
-                            </control:LiquidGlassListViewItem.Content>
-                        </control:LiquidGlassListViewItem>
-                        <control:LiquidGlassListViewItem IsSelected="True">
-                            <control:LiquidGlassListViewItem.Content>
-                                <local:GlassRow Col1="1"
-                                                Col2="Name2"
-                                                Col3="Remark2" />
-                            </control:LiquidGlassListViewItem.Content>
-                        </control:LiquidGlassListViewItem>
-                        <control:LiquidGlassListViewItem>
-                            <control:LiquidGlassListViewItem.Content>
-                                <local:GlassRow Col1="1"
-                                                Col2="Name3"
-                                                Col3="Remark3" />
-                            </control:LiquidGlassListViewItem.Content>
-                        </control:LiquidGlassListViewItem>
                     </control:LiquidGlassListView>
 
 

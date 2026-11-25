@@ -2,31 +2,25 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:local="clr-namespace:LiquidGlass.Controls">
 
-    <!-- ===== GridView 列头玻璃样式 ===== -->
+    <!-- ===== GridView 列头样式：整行连续、无分隔线、不可点击 ===== -->
     <Style x:Key="LiquidGlassColumnHeaderStyle" TargetType="{x:Type GridViewColumnHeader}">
         <Setter Property="Foreground" Value="#EAF0FF" />
         <Setter Property="FontSize" Value="13" />
         <Setter Property="FontWeight" Value="SemiBold" />
-        <Setter Property="Height" Value="38" />
+        <Setter Property="Height" Value="34" />
+        <!-- 禁用鼠标交互：不可点击、不响应悬停 -->
+        <Setter Property="IsHitTestVisible" Value="False" />
+        <Setter Property="Focusable" Value="False" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type GridViewColumnHeader}">
-                    <Border x:Name="HeaderBorder"
-                            Background="#305A6A9A"
-                            BorderBrush="#40FFFFFF"
-                            BorderThickness="0,0,1,1"
+                    <!-- 无边框、统一背景：各列头视觉上连成完整一行 -->
+                    <Border Background="#205A6A9A"
+                            BorderThickness="0"
                             Padding="14,0">
                         <ContentPresenter VerticalAlignment="Center"
-                                          HorizontalAlignment="Left" />
+                                          HorizontalAlignment="Center" />
                     </Border>
-                    <ControlTemplate.Triggers>
-                        <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="HeaderBorder" Property="Background" Value="#5060A5FA" />
-                        </Trigger>
-                        <Trigger Property="IsPressed" Value="True">
-                            <Setter TargetName="HeaderBorder" Property="Background" Value="#7060A5FA" />
-                        </Trigger>
-                    </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
@@ -38,9 +32,11 @@
     <Style x:Key="LiquidGlassListViewItemStyle" TargetType="{x:Type local:LiquidGlassListViewItem}">
         <Setter Property="Foreground" Value="#EAF0FF" />
         <Setter Property="FontSize" Value="13" />
-        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <!-- Center：每个单元格的文字在各自列宽内居中，与列头对齐方式一致 -->
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
-        <Setter Property="Margin" Value="4,2" />
+        <!-- 水平 Margin 必须为 0，与列头保持同一列坐标系；只保留垂直间距 -->
+        <Setter Property="Margin" Value="0,2" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type local:LiquidGlassListViewItem}">
@@ -89,8 +85,10 @@
                             </Border>
                         </Grid>
 
-                        <!-- 多列内容：GridViewRowPresenter -->
-                        <GridViewRowPresenter Margin="14,6"
+                        <!-- 多列内容：GridViewRowPresenter
+                             水平 Margin 必须为 0，否则整行内容相对列头右移、导致标题与内容错位；
+                             居中由项样式的 HorizontalContentAlignment=Center 保证，与列头一致。 -->
+                        <GridViewRowPresenter Margin="0,6"
                                               Content="{TemplateBinding Content}"
                                               Columns="{TemplateBinding GridView.ColumnCollection}"
                                               IsHitTestVisible="False" />

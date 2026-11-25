@@ -31,6 +31,33 @@ namespace LiquidGlass.Controls
                 new Action(UpdateGlass), DispatcherPriority.Background);
         }
 
+        /// <summary>
+        /// 让 ItemsSource 自动生成 LiquidGlassListViewItem 容器（而非普通 ListViewItem），
+        /// 这样玻璃项模板与采样逻辑才能生效。
+        /// </summary>
+        protected override DependencyObject GetContainerForItemOverride()
+        {
+            return new LiquidGlassListViewItem();
+        }
+
+        protected override bool IsItemItsOwnContainerOverride(object item)
+        {
+            return item is LiquidGlassListViewItem;
+        }
+
+        /// <summary>
+        /// 容器生成时把父列表的 BackdropVisual 传给项，供其采样背景。
+        /// </summary>
+        protected override void PrepareContainerForItemOverride(DependencyObject element, object item)
+        {
+            base.PrepareContainerForItemOverride(element, item);
+
+            if (element is LiquidGlassListViewItem listItem && BackdropVisual != null)
+            {
+                listItem.BackdropVisual = BackdropVisual;
+            }
+        }
+
         #region BackdropVisual 依赖属性
 
         public static readonly DependencyProperty BackdropVisualProperty =

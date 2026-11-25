@@ -130,6 +130,11 @@
                 </ListViewItem>
             </control:LiquidGlassListView>
 
+            <!-- 液体玻璃 TextBox：支持水印提示 -->
+            <control:LiquidGlassTextBox Watermark="请输入内容（液体玻璃输入框）"
+                                        BackdropVisual="{Binding ElementName=ContentRoot}"
+                                        Margin="0,16,0,0" />
+
         </StackPanel>
 
     </Grid>

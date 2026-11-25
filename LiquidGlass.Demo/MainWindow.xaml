@@ -4,6 +4,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:control="clr-namespace:LiquidGlass.Controls;assembly=LiquidGlass"
+        xmlns:local="clr-namespace:LiquidGlass.Demo"
         mc:Ignorable="d"
         Title="MainWindow"
         Height="450"
@@ -95,12 +96,39 @@
             <control:LiquidGlassListBox BackdropVisual="{Binding ElementName=ContentRoot}"
                                          Margin="0,16,0,0"
                                          SelectedIndex="0">
-                <ListViewItem Content="玻璃列表项 一" />
-                <ListViewItem Content="玻璃列表项 二" />
-                <ListViewItem Content="玻璃列表项 三" />
-                <ListViewItem Content="玻璃列表项 四" />
-                <ListViewItem Content="玻璃列表项 五" />
+                <control:LiquidGlassListBoxItem Content="玻璃列表项 一" />
+                <control:LiquidGlassListBoxItem Content="玻璃列表项 二" />
+                <control:LiquidGlassListBoxItem Content="玻璃列表项 三" />
+                <control:LiquidGlassListBoxItem Content="玻璃列表项 四" />
+                <control:LiquidGlassListBoxItem Content="玻璃列表项 五" />
             </control:LiquidGlassListBox>
+
+            <!-- 液体玻璃 ListView：GridView 多列表格视图 -->
+            <control:LiquidGlassListView BackdropVisual="{Binding ElementName=ContentRoot}"
+                                         Margin="0,16,0,0">
+                <ListView.View>
+                    <GridView ColumnHeaderContainerStyle="{StaticResource LiquidGlassColumnHeaderStyle}">
+                        <GridViewColumn Header="title1" DisplayMemberBinding="{Binding Col1}" Width="120" />
+                        <GridViewColumn Header="title2" DisplayMemberBinding="{Binding Col2}" Width="140" />
+                        <GridViewColumn Header="title3" DisplayMemberBinding="{Binding Col3}" Width="160" />
+                    </GridView>
+                </ListView.View>
+                <ListViewItem>
+                    <ListViewItem.Content>
+                        <local:GlassRow Col1="1" Col2="Name1" Col3="Remark1" />
+                    </ListViewItem.Content>
+                </ListViewItem>
+                <ListViewItem IsSelected="True">
+                    <ListViewItem.Content>
+                        <local:GlassRow Col1="1" Col2="Name2" Col3="Remark2" />
+                    </ListViewItem.Content>
+                </ListViewItem>
+                <ListViewItem>
+                    <ListViewItem.Content>
+                        <local:GlassRow Col1="1" Col2="Name3" Col3="Remark3" />
+                    </ListViewItem.Content>
+                </ListViewItem>
+            </control:LiquidGlassListView>
 
         </StackPanel>
 

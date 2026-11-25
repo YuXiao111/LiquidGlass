@@ -2,31 +2,90 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:local="clr-namespace:LiquidGlass.Controls">
 
-    <!-- ===== 液体玻璃 ListView 项样式（带 x:Key，避免全局影响其他列表）===== -->
-    <Style x:Key="LiquidGlassListViewItemStyle" TargetType="{x:Type ListViewItem}">
+    <!-- ===== 液体玻璃列表项样式（每一项自身呈独立玻璃卡片）=====
+         BackdropVisual 由 LiquidGlassListBoxItem 代码自动从父列表继承。
+         模板中的 Freezable 由控件代码替换为未冻结实例，避免只读异常。 -->
+    <Style x:Key="LiquidGlassListBoxItemStyle" TargetType="{x:Type local:LiquidGlassListBoxItem}">
         <Setter Property="Foreground" Value="#EAF0FF" />
         <Setter Property="FontSize" Value="14" />
         <Setter Property="HorizontalContentAlignment" Value="Stretch" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="CornerRadius" Value="10" />
+        <Setter Property="FrostRadius" Value="1.5" />
+        <Setter Property="BezelWidth" Value="14" />
+        <Setter Property="Margin" Value="6,3" />
         <Setter Property="Template">
             <Setter.Value>
-                <ControlTemplate TargetType="{x:Type ListViewItem}">
-                    <Border x:Name="ItemBorder"
-                            Background="Transparent"
-                            CornerRadius="8"
-                            Padding="12,8"
-                            Margin="6,2">
-                        <ContentPresenter Content="{TemplateBinding Content}"
+                <ControlTemplate TargetType="{x:Type local:LiquidGlassListBoxItem}">
+                    <Grid x:Name="RootGrid" ClipToBounds="False">
+                        <!-- 玻璃三层：每一项独立 -->
+                        <Grid x:Name="GlassLayer">
+                            <Border x:Name="FrostLayer"
+                                    Margin="-8"
+                                    IsHitTestVisible="False">
+                                <Border.Background>
+                                    <VisualBrush Stretch="Fill"
+                                                 ViewboxUnits="Absolute"
+                                                 ViewportUnits="Absolute" />
+                                </Border.Background>
+                                <Border.Clip>
+                                    <RectangleGeometry Rect="8,8,200,32"
+                                                       RadiusX="10"
+                                                       RadiusY="10" />
+                                </Border.Clip>
+                                <Border.Effect>
+                                    <BlurEffect Radius="1.5" />
+                                </Border.Effect>
+                            </Border>
+
+                            <Border x:Name="GlassCard"
+                                    CornerRadius="10"
+                                    ClipToBounds="True"
+                                    SnapsToDevicePixels="True">
+                                <Border.Background>
+                                    <VisualBrush Stretch="Fill"
+                                                 ViewboxUnits="Absolute"
+                                                 ViewportUnits="Absolute" />
+                                </Border.Background>
+                                <Border.Effect>
+                                    <local:GlassyEffect />
+                                </Border.Effect>
+                            </Border>
+
+                            <Border x:Name="TintLayer"
+                                    CornerRadius="10"
+                                    ClipToBounds="True"
+                                    IsHitTestVisible="False">
+                                <Border.Background>
+                                    <SolidColorBrush Color="#40F2F5FA" />
+                                </Border.Background>
+                            </Border>
+                        </Grid>
+
+                        <!-- 项内容 -->
+                        <ContentPresenter Margin="14,6"
+                                          Content="{TemplateBinding Content}"
                                           ContentTemplate="{TemplateBinding ContentTemplate}"
                                           HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
-                    </Border>
+                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                          IsHitTestVisible="False" />
+                    </Grid>
                     <ControlTemplate.Triggers>
-                        <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="ItemBorder" Property="Background" Value="#405A6A9A" />
-                        </Trigger>
+                        <!-- 选中：色调变亮蓝 -->
                         <Trigger Property="IsSelected" Value="True">
-                            <Setter TargetName="ItemBorder" Property="Background" Value="#8060A5FA" />
+                            <Setter TargetName="TintLayer" Property="Background">
+                                <Setter.Value>
+                                    <SolidColorBrush Color="#8060A5FA" />
+                                </Setter.Value>
+                            </Setter>
+                        </Trigger>
+                        <!-- 鼠标悬停：降低模糊，玻璃更通透 -->
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="TintLayer" Property="Background">
+                                <Setter.Value>
+                                    <SolidColorBrush Color="#7050B5FF" />
+                                </Setter.Value>
+                            </Setter>
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -45,7 +104,7 @@
         <Setter Property="FontSize" Value="14" />
         <Setter Property="FrostRadius" Value="2" />
         <Setter Property="BezelWidth" Value="30" />
-        <Setter Property="ItemContainerStyle" Value="{StaticResource LiquidGlassListViewItemStyle}" />
+        <Setter Property="ItemContainerStyle" Value="{StaticResource LiquidGlassListBoxItemStyle}" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type local:LiquidGlassListBox}">

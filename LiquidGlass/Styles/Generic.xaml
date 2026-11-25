@@ -8,5 +8,6 @@
         <ResourceDictionary Source="/LiquidGlass;component/Styles/BorderStyle.xaml" />
         <ResourceDictionary Source="/LiquidGlass;component/Styles/GroupBoxStyle.xaml" />
         <ResourceDictionary Source="/LiquidGlass;component/Styles/ListBoxStyle.xaml" />
+        <ResourceDictionary Source="/LiquidGlass;component/Styles/ListViewStyle.xaml" />
     </ResourceDictionary.MergedDictionaries>
 </ResourceDictionary>

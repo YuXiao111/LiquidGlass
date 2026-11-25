@@ -64,7 +64,19 @@
                        Text="液体玻璃文字 TextBlock"
                        Margin="0,0,0,8" />
             <Label Style="{StaticResource LiquidGlassLabelStyle}"
-                   Content="液体玻璃文字 Label" />
+                   Content="液体玻璃文字 Label"
+                   Margin="0,0,0,16" />
+
+            <!-- 液体玻璃 Border：样式提供默认尺寸/圆角，玻璃层由控件类在代码中构建 -->
+            <control:LiquidGlassBorder Style="{StaticResource LiquidGlassBorderStyle}"
+                                       BackdropVisual="{Binding ElementName=ContentRoot}">
+                <control:LiquidGlassBorder.GlassContent>
+                    <TextBlock Text="液体玻璃 Border"
+                               Style="{StaticResource LiquidGlassTextBlockStyle}"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center" />
+                </control:LiquidGlassBorder.GlassContent>
+            </control:LiquidGlassBorder>
         </StackPanel>
 
     </Grid>

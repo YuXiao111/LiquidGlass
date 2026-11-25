@@ -2,6 +2,133 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:local="clr-namespace:LiquidGlass.Controls">
 
+    <!-- ===== 液体玻璃开关样式（Toggle Switch）=====
+         用法：<control:LiquidGlassCheckBox Style="{StaticResource LiquidGlassSwitchStyle}" ... />
+         不指定 Style 时使用下方默认的方框复选框样式。
+         模板中必须保留 FrostLayer / GlassCard 名称，控件代码据此替换 VisualBrush。 -->
+    <Style x:Key="LiquidGlassSwitchStyle"
+           TargetType="{x:Type local:LiquidGlassCheckBox}">
+        <Setter Property="Width"
+                Value="60" />
+        <Setter Property="Height"
+                Value="30" />
+        <Setter Property="Cursor"
+                Value="Hand" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type local:LiquidGlassCheckBox}">
+                    <Grid x:Name="RootGrid"
+                          ClipToBounds="False">
+                        <Grid x:Name="GlassLayer">
+                            <!-- 磨砂模糊层：Visual 由控件代码在 OnApplyTemplate 中赋值 -->
+                            <Border x:Name="FrostLayer"
+                                    Margin="-12"
+                                    IsHitTestVisible="False">
+                                <Border.Background>
+                                    <VisualBrush Stretch="Fill"
+                                                 ViewboxUnits="Absolute"
+                                                 ViewportUnits="Absolute" />
+                                </Border.Background>
+                                <Border.Clip>
+                                    <RectangleGeometry Rect="12,12,60,30"
+                                                       RadiusX="15"
+                                                       RadiusY="15" />
+                                </Border.Clip>
+                                <Border.Effect>
+                                    <BlurEffect Radius="2" />
+                                </Border.Effect>
+                            </Border>
+
+                            <!-- 玻璃折射着色器层：Visual 由控件代码赋值为 FrostLayer -->
+                            <Border x:Name="GlassCard"
+                                    CornerRadius="15"
+                                    ClipToBounds="True"
+                                    SnapsToDevicePixels="True">
+                                <Border.Background>
+                                    <VisualBrush Stretch="Fill"
+                                                 ViewboxUnits="Absolute"
+                                                 ViewportUnits="Absolute" />
+                                </Border.Background>
+                                <Border.Effect>
+                                    <local:GlassyEffect CornerRadius="15"
+                                                        BezelWidth="18"
+                                                        RefractiveIndex="1.5"
+                                                        TextureSize="60,30"
+                                                        GlassCenter="30,15"
+                                                        GlassSize="60,30" />
+                                </Border.Effect>
+                            </Border>
+
+                            <!-- 磨砂色调叠加层：关闭时淡蓝、开启时亮蓝 -->
+                            <Border x:Name="TintLayer"
+                                    CornerRadius="15"
+                                    ClipToBounds="True"
+                                    IsHitTestVisible="False">
+                                <Border.Background>
+                                    <SolidColorBrush Color="#60F2F5FA" />
+                                </Border.Background>
+                            </Border>
+                        </Grid>
+
+                        <!-- 开关滑块：白色圆形玻璃质感，靠 Margin 平移
+                             （不用 RenderTransform.TranslateTransform：模板中的 Freezable 会被 seal 为只读，
+                               Trigger 修改其 X 会抛 InvalidOperationException） -->
+                        <Ellipse x:Name="SwitchThumb"
+                                 Width="24"
+                                 Height="24"
+                                 Margin="3,0,0,0"
+                                 HorizontalAlignment="Left"
+                                 VerticalAlignment="Center"
+                                 IsHitTestVisible="False">
+                            <Ellipse.Fill>
+                                <RadialGradientBrush Center="0.35,0.3"
+                                                     RadiusX="0.75"
+                                                     RadiusY="0.75">
+                                    <GradientStop Color="#FFFFFFFF"
+                                                  Offset="0" />
+                                    <GradientStop Color="#FFE8EEFB"
+                                                  Offset="1" />
+                                </RadialGradientBrush>
+                            </Ellipse.Fill>
+                            <Ellipse.Effect>
+                                <DropShadowEffect Color="#000000"
+                                                  Opacity="0.35"
+                                                  BlurRadius="6"
+                                                  ShadowDepth="1" />
+                            </Ellipse.Effect>
+                        </Ellipse>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <!-- 开启：滑块右移（Margin 左值 3→33，即 60-24-3），轨道变亮蓝 -->
+                        <Trigger Property="IsChecked"
+                                 Value="True">
+                            <Setter TargetName="SwitchThumb"
+                                    Property="Margin"
+                                    Value="33,0,0,0" />
+                            <Setter TargetName="TintLayer"
+                                    Property="Background">
+                                <Setter.Value>
+                                    <SolidColorBrush Color="#007FEB" />
+                                </Setter.Value>
+                            </Setter>
+                        </Trigger>
+                        <!-- 按下：降低磨砂模糊，玻璃更通透 -->
+                        <Trigger Property="IsPressed"
+                                 Value="True">
+                            <Setter TargetName="FrostLayer"
+                                    Property="Effect">
+                                <Setter.Value>
+                                    <BlurEffect Radius="0.5" />
+                                </Setter.Value>
+                            </Setter>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ===== 默认方框复选框样式 ===== -->
     <!-- 液体玻璃复选框：结构与 LiquidGlassButton 一致，增加勾选指示器与选中态 -->
     <Style TargetType="{x:Type local:LiquidGlassCheckBox}">
         <Setter Property="Width"

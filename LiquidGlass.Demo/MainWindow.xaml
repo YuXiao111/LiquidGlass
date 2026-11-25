@@ -37,12 +37,19 @@
             </Rectangle>
         </Grid>
 
-        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+        <StackPanel HorizontalAlignment="Center"
+                    VerticalAlignment="Center">
             <control:LiquidGlassButton Content="液体玻璃按钮"
                                        BackdropVisual="{Binding ElementName=ContentRoot}"
                                        Margin="0,0,0,16" />
             <control:LiquidGlassCheckBox Content="液体玻璃复选框"
                                          BackdropVisual="{Binding ElementName=ContentRoot}"
+                                         Margin="0,0,0,16" />
+            <!-- 指定 x:Key 样式即为开关样式；不指定 Style 则为默认方框样式 -->
+            <control:LiquidGlassCheckBox Style="{StaticResource LiquidGlassSwitchStyle}"
+                                         Content="液体玻璃开关"
+                                         BackdropVisual="{Binding ElementName=ContentRoot}"
+                                         HorizontalAlignment="Center"
                                          Margin="0,0,0,16" />
             <control:LiquidGlassComboBox BackdropVisual="{Binding ElementName=ContentRoot}"
                                          SelectedIndex="0">

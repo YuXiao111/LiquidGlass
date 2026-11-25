@@ -1,0 +1,40 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- ===== 液体玻璃文字样式 =====
+         用法：
+           <TextBlock Style="{StaticResource LiquidGlassTextBlockStyle}" Text="..." />
+           <Label Style="{StaticResource LiquidGlassLabelStyle}" Content="..." />
+         浅蓝白文字 + 半粗体 + 柔和光晕，适合叠加在深色点阵/玻璃背景之上。 -->
+
+    <!-- TextBlock 文字样式 -->
+    <Style x:Key="LiquidGlassTextBlockStyle" TargetType="{x:Type TextBlock}">
+        <Setter Property="Foreground" Value="#EAF0FF" />
+        <Setter Property="FontSize" Value="18" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Effect">
+            <Setter.Value>
+                <DropShadowEffect Color="#808FC8"
+                                  BlurRadius="4"
+                                  ShadowDepth="0"
+                                  Opacity="0.55" />
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Label 文字样式（Label 继承 ContentControl，属性集与 TextBlock 不同，单独定义） -->
+    <Style x:Key="LiquidGlassLabelStyle" TargetType="{x:Type Label}">
+        <Setter Property="Foreground" Value="#EAF0FF" />
+        <Setter Property="FontSize" Value="18" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Effect">
+            <Setter.Value>
+                <DropShadowEffect Color="#808FC8"
+                                  BlurRadius="4"
+                                  ShadowDepth="0"
+                                  Opacity="0.55" />
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

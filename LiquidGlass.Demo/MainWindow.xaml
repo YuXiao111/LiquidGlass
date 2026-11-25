@@ -52,11 +52,19 @@
                                          HorizontalAlignment="Center"
                                          Margin="0,0,0,16" />
             <control:LiquidGlassComboBox BackdropVisual="{Binding ElementName=ContentRoot}"
-                                         SelectedIndex="0">
+                                         SelectedIndex="0"
+                                         Margin="0,0,0,16">
                 <ComboBoxItem Content="玻璃选项一" />
                 <ComboBoxItem Content="玻璃选项二" />
                 <ComboBoxItem Content="玻璃选项三" />
             </control:LiquidGlassComboBox>
+
+            <!-- 液体玻璃文字样式：TextBlock 与 Label -->
+            <TextBlock Style="{StaticResource LiquidGlassTextBlockStyle}"
+                       Text="液体玻璃文字 TextBlock"
+                       Margin="0,0,0,8" />
+            <Label Style="{StaticResource LiquidGlassLabelStyle}"
+                   Content="液体玻璃文字 Label" />
         </StackPanel>
 
     </Grid>

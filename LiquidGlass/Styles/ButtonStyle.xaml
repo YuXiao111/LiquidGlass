@@ -23,10 +23,12 @@
                                     Margin="-24"
                                     IsHitTestVisible="False">
                                 <Border.Background>
-                                    <VisualBrush Stretch="Fill"
+                                    <!-- Visual 由 MainWindow 代码在 Loaded 时直接赋值，
+                                         Freezable 上的 RelativeSource 绑定会报"找不到 FrameworkElement" -->
+                                    <VisualBrush x:Name="FrostBackdrop"
+                                                 Stretch="Fill"
                                                  ViewboxUnits="Absolute"
-                                                 ViewportUnits="Absolute"
-                                                 Visual="{Binding Tag, RelativeSource={RelativeSource AncestorType=Window}}" />
+                                                 ViewportUnits="Absolute" />
                                 </Border.Background>
                                 <Border.Clip>
                                     <RectangleGeometry Rect="24,24,240,72"
@@ -45,10 +47,11 @@
                                     ClipToBounds="True"
                                     SnapsToDevicePixels="True">
                                 <Border.Background>
-                                    <VisualBrush Stretch="Fill"
+                                    <!-- Visual 同样由 MainWindow 代码在 Loaded 时直接赋值 -->
+                                    <VisualBrush x:Name="GlassBackdrop"
+                                                 Stretch="Fill"
                                                  ViewboxUnits="Absolute"
-                                                 ViewportUnits="Absolute"
-                                                 Visual="{Binding ElementName=FrostLayer}" />
+                                                 ViewportUnits="Absolute" />
                                 </Border.Background>
                                 <Border.Effect>
                                     <!-- 按钮尺寸固定 240x72，shader 参数直接写死，无需代码后台动态设置 -->

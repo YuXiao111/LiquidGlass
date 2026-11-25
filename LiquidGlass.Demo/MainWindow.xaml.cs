@@ -83,7 +83,17 @@ namespace LiquidGlass.Demo
 
             _btnFrostBackdrop = _btnFrostLayer?.Background as VisualBrush;
 
+            // 直接为两个 VisualBrush 设置采样源，彻底绕开 Freezable 上的绑定查找
+            if (_btnFrostBackdrop != null)
+            {
+                _btnFrostBackdrop.Visual = ContentRoot;
+            }
+
             _btnGlassBackdrop = _btnGlassCard?.Background as VisualBrush;
+            if (_btnGlassBackdrop != null && _btnFrostLayer != null)
+            {
+                _btnGlassBackdrop.Visual = _btnFrostLayer;
+            }
         }
 
         /// <summary>

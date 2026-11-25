@@ -15,5 +15,6 @@
         <ResourceDictionary Source="/LiquidGlass;component/Styles/TabControlStyle.xaml" />
         <ResourceDictionary Source="/LiquidGlass;component/Styles/DataGridStyle.xaml" />
         <ResourceDictionary Source="/LiquidGlass;component/Styles/SliderStyle.xaml" />
+        <ResourceDictionary Source="/LiquidGlass;component/Styles/WindowStyle.xaml" />
     </ResourceDictionary.MergedDictionaries>
 </ResourceDictionary>

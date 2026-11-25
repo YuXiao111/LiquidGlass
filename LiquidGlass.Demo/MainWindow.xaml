@@ -1,14 +1,16 @@
-﻿<Window x:Class="LiquidGlass.Demo.MainWindow"
-        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:control="clr-namespace:LiquidGlass.Controls;assembly=LiquidGlass"
-        xmlns:local="clr-namespace:LiquidGlass.Demo"
-        mc:Ignorable="d"
-        Title="MainWindow"
-        Height="450"
-        Width="800">
+﻿<control:LiquidGlassWindow x:Class="LiquidGlass.Demo.MainWindow"
+                           xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                           xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                           xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+                           xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                           xmlns:control="clr-namespace:LiquidGlass.Controls;assembly=LiquidGlass"
+                           mc:Ignorable="d"
+                           Title="液体玻璃主窗体"
+                           Height="600"
+                           Width="1000"
+                           WindowBorderBrush="Black"
+                           WindowBorderThickness="2"
+                           TitleBarBackground="#305A6A9A">
     <Grid>
 
         <!-- 背景内容层：玻璃按钮背后的内容，需足够视觉辨识度以展示折射 -->
@@ -184,4 +186,4 @@
         </control:LiquidGlassTabControl>
 
     </Grid>
-</Window>
+</control:LiquidGlassWindow>

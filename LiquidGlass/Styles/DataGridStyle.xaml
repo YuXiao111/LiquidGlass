@@ -279,24 +279,26 @@
                             </Border>
                         </Grid>
 
-                        <!-- 表格内容：列头 + 行，DataGrid 要求 PART_ScrollViewer -->
-                        <ScrollViewer x:Name="PART_ScrollViewer"
-                                      Margin="8"
-                                      Focusable="False"
-                                      HorizontalScrollBarVisibility="Auto"
-                                      VerticalScrollBarVisibility="Auto">
-                            <Grid>
-                                <Grid.RowDefinitions>
-                                    <RowDefinition Height="Auto" />
-                                    <RowDefinition Height="*" />
-                                </Grid.RowDefinitions>
-                                <!-- DataGrid 列头呈现器 -->
-                                <DataGridColumnHeadersPresenter x:Name="PART_ColumnHeadersPresenter"
-                                                                Grid.Row="0" />
-                                <!-- 数据行 -->
-                                <ItemsPresenter Grid.Row="1" />
-                            </Grid>
-                        </ScrollViewer>
+                        <!-- 表格内容：列头固定在顶部（放在 ScrollViewer 外），仅数据行随滚动 -->
+                        <Grid Margin="8">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+
+                            <!-- 列头：独立一行，位于 ScrollViewer 之外，垂直滚动时固定不动 -->
+                            <DataGridColumnHeadersPresenter x:Name="PART_ColumnHeadersPresenter"
+                                                            Grid.Row="0" />
+
+                            <!-- 数据行：只有这里随滚动条滚动 -->
+                            <ScrollViewer x:Name="PART_ScrollViewer"
+                                          Grid.Row="1"
+                                          Focusable="False"
+                                          HorizontalScrollBarVisibility="Auto"
+                                          VerticalScrollBarVisibility="Auto">
+                                <ItemsPresenter />
+                            </ScrollViewer>
+                        </Grid>
                     </Grid>
                 </ControlTemplate>
             </Setter.Value>

@@ -3,18 +3,15 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:LiquidGlass.Demo"
         mc:Ignorable="d"
         Title="MainWindow"
         Height="450"
-        Width="800"
-        xmlns:control="clr-namespace:LiquidGlass.Controls;assembly=LiquidGlass">
+        Width="800">
     <Grid>
 
         <!-- 背景内容层：玻璃卡片背后的内容，需足够视觉辨识度以展示折射 -->
         <Grid x:Name="ContentRoot">
             <Grid.Background>
-                <!-- A/B 实验：临时纯色背景，验证玻璃阴影是否因背景渐变（左上最深）而显得左重 -->
                 <SolidColorBrush Color="#101830" />
             </Grid.Background>
 
@@ -39,85 +36,14 @@
             </Rectangle>
         </Grid>
 
-        <!-- 玻璃卡片：Background=VisualBrush 采样背景层，Effect=液态玻璃着色器
-             包在 Canvas 中支持鼠标拖动，拖动时 VisualBrush 采样区域与着色器参数实时跟随 -->
-        <Canvas x:Name="GlassCanvas">
-            <Grid x:Name="GlassGroup"
-                  Width="380"
-                  Height="260"
-                  Canvas.Left="200"
-                  Canvas.Top="100">
-                <!-- 背景模糊层（磨砂来源）：显示"模糊后的背景副本"。
-                     比玻璃大 40px（Margin=-20 四周扩边），使 BlurEffect 的边缘羽化
-                     落在玻璃可视区之外，玻璃采样区域内的模糊始终完整、无羽化淡出。
-                     Clip 裁成玻璃形状（捕获纹理 = 裁剪后，GlassBackdrop.Viewbox 从 (0,0) 对齐），
-                     裁掉扩边环带 → 玻璃外部不显示模糊。
-                     磨砂模糊滑块绑定此层的 BlurEffect.Radius —— 真高斯，任意半径都平滑。 -->
-                <Border x:Name="FrostLayer"
-                        Margin="-20"
-                        IsHitTestVisible="False">
-                    <Border.Background>
-                        <VisualBrush x:Name="FrostBackdrop"
-                                     Stretch="Fill"
-                                     ViewboxUnits="Absolute"
-                                     ViewportUnits="Absolute"
-                                     Visual="{Binding ElementName=ContentRoot}" />
-                    </Border.Background>
-                    <Border.Clip>
-                        <RectangleGeometry x:Name="FrostClip"
-                                           Rect="20,20,380,260"
-                                           RadiusX="24"
-                                           RadiusY="24" />
-                    </Border.Clip>
-                    <Border.Effect>
-                        <BlurEffect x:Name="FrostBlur"
-                                    Radius="2" />
-                    </Border.Effect>
-                </Border>
+        <!-- 液体玻璃按钮：点击时通过 UpdateGlass 精确设置采样区域与 shader 参数 -->
+        <Button x:Name="GlassButton"
+                Content="点击显示液体玻璃"
+                Style="{StaticResource LiquidGlassButtonStyle}"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Loaded="GlassButton_Loaded"
+                Click="GlassButton_Click" />
 
-                <Border x:Name="GlassCard"
-                        CornerRadius="24"
-                        ClipToBounds="True"
-                        SnapsToDevicePixels="True">
-                    <Border.Background>
-                        <VisualBrush x:Name="GlassBackdrop"
-                                     Stretch="Fill"
-                                     ViewboxUnits="Absolute"
-                                     ViewportUnits="Absolute"
-                                     Visual="{Binding ElementName=FrostLayer}" />
-                    </Border.Background>
-                    <Border.Effect>
-                        <!-- CornerRadius 必须与 Border.CornerRadius(24) 一致，效果带才沿圆角走 -->
-                        <!-- 语义参数（0~1）为调整入口：RefractionIntensity/EdgeGlow/EdgeShadow；
-                             物理参数（BezelWidth/RefractiveIndex）为高级直通，默认值即可 -->
-                        <control:GlassyEffect x:Name="CardEffect"
-                                              CornerRadius="24"
-                                              BezelWidth="30"
-                                              RefractiveIndex="1.5" />
-                    </Border.Effect>
-                </Border>
-
-                <!-- 内容叠加层（方案 B）：与玻璃同圆角的兄弟层，文字清晰显示在磨砂玻璃之上。
-                     shader 输入只含背景副本，叠加层内容不被模糊/磨砂处理。
-                     半透明底色（GlassTint）也在本层——兄弟层不进 shader，无自反馈；
-                     A 通道由"磨砂不透明"滑块控制（0~100 → alpha 0~96），
-                     叠在模糊玻璃上增强对比与可读性。 -->
-                <Border x:Name="GlassContent"
-                        CornerRadius="24"
-                        ClipToBounds="True"
-                        IsHitTestVisible="False">
-                    <Border.Background>
-                        <SolidColorBrush x:Name="GlassTint"
-                                         Color="#60F2F5FA" />
-                    </Border.Background>
-                    <TextBlock Text="液态玻璃"
-                               FontSize="24"
-                               FontWeight="SemiBold"
-                               Foreground="#EAF0FF"
-                               HorizontalAlignment="Center"
-                               VerticalAlignment="Center" />
-                </Border>
-            </Grid>
-        </Canvas>
     </Grid>
 </Window>

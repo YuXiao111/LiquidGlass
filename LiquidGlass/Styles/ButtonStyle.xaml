@@ -1,0 +1,100 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:control="clr-namespace:LiquidGlass.Controls">
+
+    <!-- 液体玻璃按钮：结构与主界面玻璃卡片一致，点击后模糊与磨砂不透明度降低 -->
+    <Style x:Key="LiquidGlassButtonStyle" TargetType="{x:Type Button}">
+        <Setter Property="OverridesDefaultStyle" Value="True" />
+        <Setter Property="Width" Value="240" />
+        <Setter Property="Height" Value="72" />
+        <Setter Property="Foreground" Value="#EAF0FF" />
+        <Setter Property="FontSize" Value="18" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type Button}">
+                    <Grid x:Name="RootGrid" ClipToBounds="False">
+                        <!-- 液体玻璃层：不做整体 Opacity 衰减，保留 GlassyEffect 原生边缘高光；
+                             半透明观感由 TintLayer 的 #60F2F5FA 提供，与主界面 GlassContent 一致 -->
+                        <Grid x:Name="GlassLayer">
+                            <!-- 磨砂模糊层：采样窗口背景（由 Window.Tag 传入 ContentRoot） -->
+                            <Border x:Name="FrostLayer"
+                                    Margin="-24"
+                                    IsHitTestVisible="False">
+                                <Border.Background>
+                                    <VisualBrush Stretch="Fill"
+                                                 ViewboxUnits="Absolute"
+                                                 ViewportUnits="Absolute"
+                                                 Visual="{Binding Tag, RelativeSource={RelativeSource AncestorType=Window}}" />
+                                </Border.Background>
+                                <Border.Clip>
+                                    <RectangleGeometry Rect="24,24,240,72"
+                                                       RadiusX="18"
+                                                       RadiusY="18" />
+                                </Border.Clip>
+                                <!-- 默认磨砂模糊半径 2，与主界面 FrostBlur 一致 -->
+                                <Border.Effect>
+                                    <BlurEffect Radius="2" />
+                                </Border.Effect>
+                            </Border>
+
+                            <!-- 玻璃折射着色器层 -->
+                            <Border x:Name="GlassCard"
+                                    CornerRadius="18"
+                                    ClipToBounds="True"
+                                    SnapsToDevicePixels="True">
+                                <Border.Background>
+                                    <VisualBrush Stretch="Fill"
+                                                 ViewboxUnits="Absolute"
+                                                 ViewportUnits="Absolute"
+                                                 Visual="{Binding ElementName=FrostLayer}" />
+                                </Border.Background>
+                                <Border.Effect>
+                                    <!-- 按钮尺寸固定 240x72，shader 参数直接写死，无需代码后台动态设置 -->
+                                    <control:GlassyEffect CornerRadius="18"
+                                                          BezelWidth="30"
+                                                          RefractiveIndex="1.5"
+                                                          TextureSize="240,72"
+                                                          GlassCenter="120,36"
+                                                          GlassSize="240,72" />
+                                </Border.Effect>
+                            </Border>
+
+                            <!-- 磨砂色调叠加层：与玻璃同圆角的兄弟层，提供半透明观感，
+                                 不进 shader、不遮挡着色器高光 -->
+                            <Border x:Name="TintLayer"
+                                    CornerRadius="18"
+                                    ClipToBounds="True"
+                                    IsHitTestVisible="False">
+                                <Border.Background>
+                                    <SolidColorBrush Color="#60F2F5FA" />
+                                </Border.Background>
+                            </Border>
+                        </Grid>
+
+                        <!-- 按钮内容 -->
+                        <ContentPresenter HorizontalAlignment="Center"
+                                          VerticalAlignment="Center"
+                                          RecognizesAccessKey="True" />
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <!-- 按下：仅降低模糊与磨砂不透明度，让玻璃更通透；高光保持着色器原生效果 -->
+                         <Trigger Property="IsPressed" Value="True"> 
+                             <Setter TargetName="FrostLayer" Property="Effect"> 
+                                 <Setter.Value> 
+                                     <BlurEffect Radius="0.5" /> 
+                                 </Setter.Value> 
+                             </Setter> 
+                             <Setter TargetName="TintLayer" Property="Background"> 
+                                 <Setter.Value> 
+                                     <SolidColorBrush Color="#20F2F5FA" /> 
+                                 </Setter.Value> 
+                             </Setter> 
+                         </Trigger> 
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

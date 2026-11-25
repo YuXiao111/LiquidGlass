@@ -12,10 +12,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Styles\" />
-  </ItemGroup>
-
-  <ItemGroup>
     <Resource Include="Assets\PS\GlassyEffect.ps" />
   </ItemGroup>
 

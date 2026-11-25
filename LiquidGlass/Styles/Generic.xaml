@@ -6,5 +6,6 @@
         <ResourceDictionary Source="/LiquidGlass;component/Styles/ComboBoxStyle.xaml" />
         <ResourceDictionary Source="/LiquidGlass;component/Styles/TextStyle.xaml" />
         <ResourceDictionary Source="/LiquidGlass;component/Styles/BorderStyle.xaml" />
+        <ResourceDictionary Source="/LiquidGlass;component/Styles/GroupBoxStyle.xaml" />
     </ResourceDictionary.MergedDictionaries>
 </ResourceDictionary>

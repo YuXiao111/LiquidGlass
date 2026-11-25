@@ -77,6 +77,20 @@
                                VerticalAlignment="Center" />
                 </control:LiquidGlassBorder.GlassContent>
             </control:LiquidGlassBorder>
+
+            <!-- 液体玻璃 GroupBox：Header 浮在左上角，内容居中 -->
+            <control:LiquidGlassGroupBox Header="液体玻璃分组框"
+                                         BackdropVisual="{Binding ElementName=ContentRoot}"
+                                         Margin="0,16,0,0"
+                                         HorizontalContentAlignment="Center"
+                                         VerticalContentAlignment="Center">
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <TextBlock Text="GroupBox 内容区域" />
+                    <TextBlock Text="背景点阵被玻璃边缘折射"
+                               Margin="0,6,0,0" />
+                </StackPanel>
+            </control:LiquidGlassGroupBox>
+
         </StackPanel>
 
     </Grid>

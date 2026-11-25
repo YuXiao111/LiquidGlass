@@ -91,6 +91,17 @@
                 </StackPanel>
             </control:LiquidGlassGroupBox>
 
+            <!-- 液体玻璃 ListView：项显示在玻璃面板内，支持滚动 -->
+            <control:LiquidGlassListBox BackdropVisual="{Binding ElementName=ContentRoot}"
+                                         Margin="0,16,0,0"
+                                         SelectedIndex="0">
+                <ListViewItem Content="玻璃列表项 一" />
+                <ListViewItem Content="玻璃列表项 二" />
+                <ListViewItem Content="玻璃列表项 三" />
+                <ListViewItem Content="玻璃列表项 四" />
+                <ListViewItem Content="玻璃列表项 五" />
+            </control:LiquidGlassListBox>
+
         </StackPanel>
 
     </Grid>

@@ -3,13 +3,14 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:control="clr-namespace:LiquidGlass.Controls;assembly=LiquidGlass"
         mc:Ignorable="d"
         Title="MainWindow"
         Height="450"
         Width="800">
-    <Grid>
+    <Grid Cursor="">
 
-        <!-- 背景内容层：玻璃卡片背后的内容，需足够视觉辨识度以展示折射 -->
+        <!-- 背景内容层：玻璃按钮背后的内容，需足够视觉辨识度以展示折射 -->
         <Grid x:Name="ContentRoot">
             <Grid.Background>
                 <SolidColorBrush Color="#101830" />
@@ -36,14 +37,13 @@
             </Rectangle>
         </Grid>
 
-        <!-- 液体玻璃按钮：点击时通过 UpdateGlass 精确设置采样区域与 shader 参数 -->
-        <Button x:Name="GlassButton"
-                Content="点击显示液体玻璃"
-                Style="{StaticResource LiquidGlassButtonStyle}"
-                HorizontalAlignment="Center"
-                VerticalAlignment="Center"
-                Loaded="GlassButton_Loaded"
-                Click="GlassButton_Click" />
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+            <control:LiquidGlassButton Content="液体玻璃按钮"
+                                       BackdropVisual="{Binding ElementName=ContentRoot}"
+                                       Margin="0,0,0,16" />
+            <control:LiquidGlassCheckBox Content="液体玻璃复选框"
+                                         BackdropVisual="{Binding ElementName=ContentRoot}" />
+        </StackPanel>
 
     </Grid>
 </Window>

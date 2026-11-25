@@ -30,8 +30,17 @@ namespace LiquidGlass.Demo
             GlassRows = new ObservableCollection<GlassRow>
             {
                 new GlassRow { Col1 = "1", Col2 = "Name1", Col3 = "Remark1" },
-                new GlassRow { Col1 = "1", Col2 = "Name2", Col3 = "Remark2" },
-                new GlassRow { Col1 = "1", Col2 = "Name3", Col3 = "Remark3" }
+                new GlassRow { Col1 = "2", Col2 = "Name2", Col3 = "Remark2" },
+                new GlassRow { Col1 = "3", Col2 = "Name3", Col3 = "Remark3" },
+                new GlassRow { Col1 = "4", Col2 = "Name4", Col3 = "Remark4" },
+                new GlassRow { Col1 = "5", Col2 = "Name5", Col3 = "Remark5" },
+                new GlassRow { Col1 = "6", Col2 = "Name6", Col3 = "Remark6" },
+                new GlassRow { Col1 = "7", Col2 = "Name1", Col3 = "Remark1" },
+                new GlassRow { Col1 = "8", Col2 = "Name2", Col3 = "Remark2" },
+                new GlassRow { Col1 = "9", Col2 = "Name3", Col3 = "Remark3" },
+                new GlassRow { Col1 = "10", Col2 = "Name4", Col3 = "Remark4" },
+                new GlassRow { Col1 = "11", Col2 = "Name5", Col3 = "Remark5" },
+                new GlassRow { Col1 = "12", Col2 = "Name6", Col3 = "Remark6" }
             };
 
             DataContext = this;

@@ -56,7 +56,7 @@
                     <!-- 透明背景：让行的玻璃效果透出；ContentPresenter 保留以支持编辑时替换 TextBox -->
                     <Border Background="Transparent"
                             BorderThickness="0"
-                            Padding="8,2">
+                            Padding="8,6">
                         <ContentPresenter VerticalAlignment="Center"
                                           HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" />
                     </Border>
@@ -200,6 +200,9 @@
                 Value="#EAF0FF" />
         <Setter Property="FontSize"
                 Value="13" />
+        <!-- 固定行高，与 ListView 行（上下 6px 间距 + 13px 文字 ≈ 30px）保持一致 -->
+        <Setter Property="RowHeight"
+                Value="30" />
         <Setter Property="FrostRadius"
                 Value="2" />
         <Setter Property="BezelWidth"

@@ -139,27 +139,27 @@
                                                 Width="160" />
                             </GridView>
                         </ListView.View>
-                        <ListViewItem>
-                            <ListViewItem.Content>
+                        <control:LiquidGlassListViewItem>
+                            <control:LiquidGlassListViewItem.Content>
                                 <local:GlassRow Col1="1"
                                                 Col2="Name1"
                                                 Col3="Remark1" />
-                            </ListViewItem.Content>
-                        </ListViewItem>
-                        <ListViewItem IsSelected="True">
-                            <ListViewItem.Content>
+                            </control:LiquidGlassListViewItem.Content>
+                        </control:LiquidGlassListViewItem>
+                        <control:LiquidGlassListViewItem IsSelected="True">
+                            <control:LiquidGlassListViewItem.Content>
                                 <local:GlassRow Col1="1"
                                                 Col2="Name2"
                                                 Col3="Remark2" />
-                            </ListViewItem.Content>
-                        </ListViewItem>
-                        <ListViewItem>
-                            <ListViewItem.Content>
+                            </control:LiquidGlassListViewItem.Content>
+                        </control:LiquidGlassListViewItem>
+                        <control:LiquidGlassListViewItem>
+                            <control:LiquidGlassListViewItem.Content>
                                 <local:GlassRow Col1="1"
                                                 Col2="Name3"
                                                 Col3="Remark3" />
-                            </ListViewItem.Content>
-                        </ListViewItem>
+                            </control:LiquidGlassListViewItem.Content>
+                        </control:LiquidGlassListViewItem>
                     </control:LiquidGlassListView>
 
 

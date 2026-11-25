@@ -32,8 +32,10 @@
         </Setter>
     </Style>
 
-    <!-- ===== 液体玻璃 ListView 数据行样式 ===== -->
-    <Style x:Key="LiquidGlassListViewItemStyle" TargetType="{x:Type ListViewItem}">
+    <!-- ===== 液体玻璃 ListView 数据行样式（与 ListBox 项一致的透明玻璃）=====
+         使用 LiquidGlassListViewItem 自定义控件，行项自身带磨砂 + 折射玻璃三层。
+         选中时修改 TintLayer（玻璃色调层），背景仍能透过玻璃显示。 -->
+    <Style x:Key="LiquidGlassListViewItemStyle" TargetType="{x:Type local:LiquidGlassListViewItem}">
         <Setter Property="Foreground" Value="#EAF0FF" />
         <Setter Property="FontSize" Value="13" />
         <Setter Property="HorizontalContentAlignment" Value="Stretch" />
@@ -41,23 +43,74 @@
         <Setter Property="Margin" Value="4,2" />
         <Setter Property="Template">
             <Setter.Value>
-                <ControlTemplate TargetType="{x:Type ListViewItem}">
-                    <Border x:Name="ItemBorder"
-                            CornerRadius="8"
-                            Background="#30F2F5FA"
-                            BorderBrush="#20FFFFFF"
-                            BorderThickness="1"
-                            Padding="0,6">
-                        <GridViewRowPresenter Content="{TemplateBinding Content}"
-                                              Columns="{TemplateBinding GridView.ColumnCollection}" />
-                    </Border>
+                <ControlTemplate TargetType="{x:Type local:LiquidGlassListViewItem}">
+                    <Grid x:Name="RootGrid" ClipToBounds="False">
+                        <!-- 玻璃三层：与 ListBox 项相同 -->
+                        <Grid x:Name="GlassLayer">
+                            <Border x:Name="FrostLayer"
+                                    Margin="-8"
+                                    IsHitTestVisible="False">
+                                <Border.Background>
+                                    <VisualBrush Stretch="Fill"
+                                                 ViewboxUnits="Absolute"
+                                                 ViewportUnits="Absolute" />
+                                </Border.Background>
+                                <Border.Clip>
+                                    <RectangleGeometry Rect="8,8,260,32"
+                                                       RadiusX="10"
+                                                       RadiusY="10" />
+                                </Border.Clip>
+                                <Border.Effect>
+                                    <BlurEffect Radius="1.5" />
+                                </Border.Effect>
+                            </Border>
+
+                            <Border x:Name="GlassCard"
+                                    CornerRadius="10"
+                                    ClipToBounds="True"
+                                    SnapsToDevicePixels="True">
+                                <Border.Background>
+                                    <VisualBrush Stretch="Fill"
+                                                 ViewboxUnits="Absolute"
+                                                 ViewportUnits="Absolute" />
+                                </Border.Background>
+                                <Border.Effect>
+                                    <local:GlassyEffect />
+                                </Border.Effect>
+                            </Border>
+
+                            <Border x:Name="TintLayer"
+                                    CornerRadius="10"
+                                    ClipToBounds="True"
+                                    IsHitTestVisible="False">
+                                <Border.Background>
+                                    <SolidColorBrush Color="#40F2F5FA" />
+                                </Border.Background>
+                            </Border>
+                        </Grid>
+
+                        <!-- 多列内容：GridViewRowPresenter -->
+                        <GridViewRowPresenter Margin="14,6"
+                                              Content="{TemplateBinding Content}"
+                                              Columns="{TemplateBinding GridView.ColumnCollection}"
+                                              IsHitTestVisible="False" />
+                    </Grid>
                     <ControlTemplate.Triggers>
-                        <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="ItemBorder" Property="Background" Value="#5060A5FA" />
-                        </Trigger>
+                        <!-- 选中：改色调层（透明玻璃），与 ListBox 一致 -->
                         <Trigger Property="IsSelected" Value="True">
-                            <Setter TargetName="ItemBorder" Property="Background" Value="#ED3559F5" />
-                            <Setter TargetName="ItemBorder" Property="BorderBrush" Value="#80FFFFFF" />
+                            <Setter TargetName="TintLayer" Property="Background">
+                                <Setter.Value>
+                                    <SolidColorBrush Color="#8060A5FA" />
+                                </Setter.Value>
+                            </Setter>
+                        </Trigger>
+                        <!-- 鼠标悬停：略提亮 -->
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="TintLayer" Property="Background">
+                                <Setter.Value>
+                                    <SolidColorBrush Color="#7050B5FF" />
+                                </Setter.Value>
+                            </Setter>
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>

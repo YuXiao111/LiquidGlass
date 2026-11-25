@@ -77,7 +77,10 @@
                                                     Margin="0,0,0,8" />
 
                     <!-- 液体玻璃 Slider：圆形玻璃滑块 -->
+                    <!-- 液体玻璃 Slider：Minimum/Maximum/Value 均继承自 WPF Slider，可直接设置 -->
                     <control:LiquidGlassSlider BackdropVisual="{Binding ElementName=ContentRoot}"
+                                               Minimum="0"
+                                               Maximum="100"
                                                Value="50"
                                                Margin="0,4" />
 

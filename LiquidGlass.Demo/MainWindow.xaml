@@ -78,7 +78,8 @@
 
                     <!--液体玻璃 Border：样式提供默认尺寸/圆角，玻璃层由控件类在代码中构建-->
                     <control:LiquidGlassBorder Style="{StaticResource LiquidGlassBorderStyle}"
-                                               BackdropVisual="{Binding ElementName=ContentRoot}">
+                                               BackdropVisual="{Binding ElementName=ContentRoot}"
+                                               Margin="0,0,0,8">
                         <control:LiquidGlassBorder.GlassContent>
                             <TextBlock Text="液体玻璃 Border"
                                        Style="{StaticResource LiquidGlassTextBlockStyle}"
@@ -90,7 +91,7 @@
                     <!--液体玻璃 GroupBox：Header 浮在左上角，内容居中-->
                     <control:LiquidGlassGroupBox Header="液体玻璃分组框"
                                                  BackdropVisual="{Binding ElementName=ContentRoot}"
-                                                 Margin="0,16,0,0"
+                                                 Margin="0,0,0,8"
                                                  HorizontalContentAlignment="Center"
                                                  VerticalContentAlignment="Center">
                         <StackPanel HorizontalAlignment="Center"
@@ -106,7 +107,7 @@
                 <StackPanel>
                     <control:LiquidGlassComboBox BackdropVisual="{Binding ElementName=ContentRoot}"
                                                  SelectedIndex="0"
-                                                 Margin="0,0,0,16">
+                                                 Margin="0,0,0,8">
                         <ComboBoxItem Content="玻璃选项一" />
                         <ComboBoxItem Content="玻璃选项二" />
                         <ComboBoxItem Content="玻璃选项三" />
@@ -114,7 +115,7 @@
 
                     <!--液体玻璃 ListBox：项显示在玻璃面板内，支持滚动-->
                     <control:LiquidGlassListBox BackdropVisual="{Binding ElementName=ContentRoot}"
-                                                Margin="0,16,0,0"
+                                                Margin="0,0,0,8"
                                                 SelectedIndex="0">
                         <control:LiquidGlassListBoxItem Content="玻璃列表项 一" />
                         <control:LiquidGlassListBoxItem Content="玻璃列表项 二" />
@@ -127,7 +128,7 @@
                     <control:LiquidGlassListView BackdropVisual="{Binding ElementName=ContentRoot}"
                                                  ItemsSource="{Binding GlassRows}"
                                                  SelectedIndex="1"
-                                                 Margin="0,16,0,0">
+                                                 Margin="0,0,0,8">
                         <ListView.View>
                             <GridView ColumnHeaderContainerStyle="{StaticResource LiquidGlassColumnHeaderStyle}">
                                 <GridViewColumn Header="title1"
@@ -143,7 +144,26 @@
                         </ListView.View>
                     </control:LiquidGlassListView>
 
-
+                    <!-- 液体玻璃 DataGrid：可编辑表格，双击单元格即可编辑 -->
+                    <control:LiquidGlassDataGrid BackdropVisual="{Binding ElementName=ContentRoot}"
+                                                 ItemsSource="{Binding GlassRows}"
+                                                 SelectedIndex="1"
+                                                 Margin="0,8,0,0">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="title1"
+                                                Binding="{Binding Col1, UpdateSourceTrigger=PropertyChanged}"
+                                                EditingElementStyle="{StaticResource LiquidGlassDataGridEditingTextBoxStyle}"
+                                                Width="120" />
+                            <DataGridTextColumn Header="title2"
+                                                Binding="{Binding Col2, UpdateSourceTrigger=PropertyChanged}"
+                                                EditingElementStyle="{StaticResource LiquidGlassDataGridEditingTextBoxStyle}"
+                                                Width="140" />
+                            <DataGridTextColumn Header="title3"
+                                                Binding="{Binding Col3, UpdateSourceTrigger=PropertyChanged}"
+                                                EditingElementStyle="{StaticResource LiquidGlassDataGridEditingTextBoxStyle}"
+                                                Width="160" />
+                        </DataGrid.Columns>
+                    </control:LiquidGlassDataGrid>
 
                 </StackPanel>
             </control:LiquidGlassTabItem>

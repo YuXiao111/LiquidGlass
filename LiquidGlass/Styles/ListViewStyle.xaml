@@ -168,7 +168,7 @@
                                     ClipToBounds="True"
                                     IsHitTestVisible="False">
                                 <Border.Background>
-                                    <SolidColorBrush Color="#40F2F5FA" />
+                                    <SolidColorBrush Color="#60F2F5FA" />
                                 </Border.Background>
                             </Border>
                         </Grid>

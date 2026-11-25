@@ -8,7 +8,7 @@
                            Title="液体玻璃主窗体"
                            Height="600"
                            Width="1000"
-                           WindowBorderBrush="Black"
+                           WindowBorderBrush="#305A6A9A"
                            WindowBorderThickness="2"
                            TitleBarBackground="#305A6A9A">
     <Grid>

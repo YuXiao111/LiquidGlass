@@ -137,6 +137,7 @@ namespace LiquidGlass.Controls
         #endregion
 
         private Grid? _root;
+        private RectangleGeometry? _rootClip;
         private Border? _backdropLayer;
         private Grid? _glassLayer;
         private RectangleGeometry? _glassLayerClip;
@@ -155,6 +156,13 @@ namespace LiquidGlass.Controls
             base.OnApplyTemplate();
 
             _root = GetTemplateChild("RootGrid") as Grid;
+            // 给最外层容器加圆角 Clip，一次性裁掉所有层超出圆角的黑色像素
+            if (_root != null)
+            {
+                _rootClip = new RectangleGeometry();
+                _root.Clip = _rootClip;
+            }
+
             _backdropLayer = GetTemplateChild("BackdropLayer") as Border;
             _glassLayer = GetTemplateChild("GlassLayer") as Grid;
             _frostLayer = GetTemplateChild("FrostLayer") as Border;
@@ -279,18 +287,31 @@ namespace LiquidGlass.Controls
             }
 
             var radius = CornerRadius.TopLeft;
+            var rootW = _root?.ActualWidth ?? 0;
+            var rootH = _root?.ActualHeight ?? 0;
 
-            // 玻璃层裁剪：按 RootGrid 尺寸裁成圆角，去除圆角外黑边
-            if (_glassLayerClip != null && _root != null)
+            // 最外层 RootGrid 圆角裁剪：裁掉所有层（含模糊羽化黑边）超出圆角的像素，
+            // 让窗体四角完全透明，只显示圆角部分。
+            if (_rootClip != null)
             {
-                _glassLayerClip.Rect = new Rect(0, 0, _root.ActualWidth, _root.ActualHeight);
+                _rootClip.Rect = new Rect(0, 0, rootW, rootH);
+                _rootClip.RadiusX = radius;
+                _rootClip.RadiusY = radius;
+            }
+
+            // 玻璃层裁剪：按 RootGrid 尺寸裁成圆角
+            if (_glassLayerClip != null)
+            {
+                _glassLayerClip.Rect = new Rect(0, 0, rootW, rootH);
                 _glassLayerClip.RadiusX = radius;
                 _glassLayerClip.RadiusY = radius;
             }
 
+            // FrostLayer 裁剪：FrostLayer = RootGrid + 四周 FrostMargin 扩边，
+            // 裁剪区域从 (FrostMargin, FrostMargin) 开始，尺寸为 RootGrid 尺寸（不是 Window 尺寸！）
             if (_frostClip != null)
             {
-                _frostClip.Rect = new Rect(FrostMargin, FrostMargin, w, h);
+                _frostClip.Rect = new Rect(FrostMargin, FrostMargin, rootW, rootH);
                 _frostClip.RadiusX = radius;
                 _frostClip.RadiusY = radius;
             }
@@ -308,8 +329,8 @@ namespace LiquidGlass.Controls
                 _windowBorder.CornerRadius = this.CornerRadius;
             }
 
-            var frostW = w + FrostMargin * 2;
-            var frostH = h + FrostMargin * 2;
+            var frostW = rootW + FrostMargin * 2;
+            var frostH = rootH + FrostMargin * 2;
 
             // 采样背景：若使用外部 Visual 需换算坐标；默认背景层则从 (0,0) 采样
             Point origin;

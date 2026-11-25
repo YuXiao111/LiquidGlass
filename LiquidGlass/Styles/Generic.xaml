@@ -10,5 +10,6 @@
         <ResourceDictionary Source="/LiquidGlass;component/Styles/ListBoxStyle.xaml" />
         <ResourceDictionary Source="/LiquidGlass;component/Styles/ListViewStyle.xaml" />
         <ResourceDictionary Source="/LiquidGlass;component/Styles/TextBoxStyle.xaml" />
+        <ResourceDictionary Source="/LiquidGlass;component/Styles/PasswordBoxStyle.xaml" />
     </ResourceDictionary.MergedDictionaries>
 </ResourceDictionary>

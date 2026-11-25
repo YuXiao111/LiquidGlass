@@ -42,7 +42,14 @@
                                        BackdropVisual="{Binding ElementName=ContentRoot}"
                                        Margin="0,0,0,16" />
             <control:LiquidGlassCheckBox Content="液体玻璃复选框"
-                                         BackdropVisual="{Binding ElementName=ContentRoot}" />
+                                         BackdropVisual="{Binding ElementName=ContentRoot}"
+                                         Margin="0,0,0,16" />
+            <control:LiquidGlassComboBox BackdropVisual="{Binding ElementName=ContentRoot}"
+                                         SelectedIndex="0">
+                <ComboBoxItem Content="玻璃选项一" />
+                <ComboBoxItem Content="玻璃选项二" />
+                <ComboBoxItem Content="玻璃选项三" />
+            </control:LiquidGlassComboBox>
         </StackPanel>
 
     </Grid>

@@ -3,5 +3,6 @@
     <ResourceDictionary.MergedDictionaries>
         <ResourceDictionary Source="/LiquidGlass;component/Styles/ButtonStyle.xaml" />
         <ResourceDictionary Source="/LiquidGlass;component/Styles/CheckBoxStyle.xaml" />
+        <ResourceDictionary Source="/LiquidGlass;component/Styles/ComboBoxStyle.xaml" />
     </ResourceDictionary.MergedDictionaries>
 </ResourceDictionary>

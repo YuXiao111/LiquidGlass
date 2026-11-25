@@ -76,6 +76,11 @@
                                                     BackdropVisual="{Binding ElementName=ContentRoot}"
                                                     Margin="0,0,0,8" />
 
+                    <!-- 液体玻璃 Slider：圆形玻璃滑块 -->
+                    <control:LiquidGlassSlider BackdropVisual="{Binding ElementName=ContentRoot}"
+                                               Value="50"
+                                               Margin="0,4" />
+
                     <!--液体玻璃 Border：样式提供默认尺寸/圆角，玻璃层由控件类在代码中构建-->
                     <control:LiquidGlassBorder Style="{StaticResource LiquidGlassBorderStyle}"
                                                BackdropVisual="{Binding ElementName=ContentRoot}"

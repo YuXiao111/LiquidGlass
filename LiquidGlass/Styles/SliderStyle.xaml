@@ -1,0 +1,169 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="clr-namespace:LiquidGlass.Controls">
+
+    <!-- ===== 液体玻璃 Slider：圆形玻璃滑块 ===== -->
+
+    <!-- 圆形玻璃 Thumb -->
+    <Style x:Key="LiquidGlassSliderThumbStyle" TargetType="{x:Type Thumb}">
+        <Setter Property="Width" Value="22" />
+        <Setter Property="Height" Value="22" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type Thumb}">
+                    <Grid>
+                        <Ellipse x:Name="ThumbGlow"
+                                 Fill="#4060A5FA"
+                                 Width="26"
+                                 Height="26"
+                                 HorizontalAlignment="Center"
+                                 VerticalAlignment="Center" />
+                        <Ellipse x:Name="ThumbCircle"
+                                 Width="22"
+                                 Height="22"
+                                 Stroke="#A0FFFFFF"
+                                 StrokeThickness="1.5">
+                            <Ellipse.Fill>
+                                <RadialGradientBrush Center="0.35,0.3" RadiusX="0.8" RadiusY="0.8">
+                                    <GradientStop Color="#FFFFFFFF" Offset="0" />
+                                    <GradientStop Color="#D0D6F5" Offset="0.6" />
+                                    <GradientStop Color="#9B8FF5" Offset="1" />
+                                </RadialGradientBrush>
+                            </Ellipse.Fill>
+                            <Ellipse.Effect>
+                                <DropShadowEffect Color="#000000"
+                                                  Opacity="0.35"
+                                                  BlurRadius="6"
+                                                  ShadowDepth="1" />
+                            </Ellipse.Effect>
+                        </Ellipse>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="ThumbGlow" Property="Fill" Value="#8060A5FA" />
+                            <Setter TargetName="ThumbCircle" Property="Stroke" Value="#E0FFFFFF" />
+                        </Trigger>
+                        <Trigger Property="IsDragging" Value="True">
+                            <Setter TargetName="ThumbGlow" Property="Fill" Value="#A060A5FA" />
+                            <!-- 按住时圆形大小保持不变，仅光晕提亮 -->
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ===== 液体玻璃 Slider 样式 ===== -->
+    <Style TargetType="{x:Type local:LiquidGlassSlider}">
+        <Setter Property="Width" Value="260" />
+        <Setter Property="Height" Value="48" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type local:LiquidGlassSlider}">
+                    <Grid x:Name="RootGrid" ClipToBounds="False">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="30" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <!-- 第 0 行：轨道、Track 与当前值气泡 -->
+                        <Grid Grid.Row="0">
+                            <!-- 玻璃轨道底：采样背景 -->
+                            <Border x:Name="GlassTrack"
+                                    Height="12"
+                                    VerticalAlignment="Center"
+                                    CornerRadius="6"
+                                    BorderBrush="#40FFFFFF"
+                                    BorderThickness="1"
+                                    SnapsToDevicePixels="True">
+                                <Border.Background>
+                                    <VisualBrush Stretch="Fill"
+                                                 ViewboxUnits="Absolute"
+                                                 ViewportUnits="Absolute" />
+                                </Border.Background>
+                            </Border>
+
+                            <!-- Slider 必需 Track：IsDirectionReversed=False，Value 从左到右增大 -->
+                            <Track x:Name="PART_Track" IsDirectionReversed="False">
+                                <!-- DecreaseRepeatButton 覆盖已选区域：蓝紫半透明 -->
+                                <Track.DecreaseRepeatButton>
+                                    <RepeatButton Command="Slider.DecreaseLarge"
+                                                  Focusable="False"
+                                                  Background="Transparent"
+                                                  BorderThickness="0">
+                                        <RepeatButton.Template>
+                                            <ControlTemplate TargetType="RepeatButton">
+                                                <Border x:Name="SelectionRectangle1"
+                                                        Height="12"
+                                                        VerticalAlignment="Center"
+                                                        CornerRadius="6"
+                                                        Background="#603B82F6"
+                                                        SnapsToDevicePixels="True" />
+                                            </ControlTemplate>
+                                        </RepeatButton.Template>
+                                    </RepeatButton>
+                                </Track.DecreaseRepeatButton>
+                                <Track.Thumb>
+                                    <Thumb x:Name="PART_Thumb"
+                                           Style="{StaticResource LiquidGlassSliderThumbStyle}" />
+                                </Track.Thumb>
+                                <Track.IncreaseRepeatButton>
+                                    <RepeatButton Command="Slider.IncreaseLarge"
+                                                  Focusable="False"
+                                                  Background="Transparent"
+                                                  BorderThickness="0">
+                                        <RepeatButton.Template>
+                                            <ControlTemplate TargetType="RepeatButton">
+                                                <Border Background="Transparent" />
+                                            </ControlTemplate>
+                                        </RepeatButton.Template>
+                                    </RepeatButton>
+                                </Track.IncreaseRepeatButton>
+                            </Track>
+
+                            <!-- 当前值气泡：拖动时显示，固定在进度条中间，不跟随滑块移动 -->
+                            <Border x:Name="ValueTip"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Top"
+                                    Margin="0,-26,0,0"
+                                    CornerRadius="8"
+                                    Padding="8,3"
+                                    Background="#E060A5FA"
+                                    BorderBrush="#80FFFFFF"
+                                    BorderThickness="1"
+                                    Visibility="Collapsed"
+                                    IsHitTestVisible="False">
+                                <TextBlock Foreground="#FFFFFF"
+                                           FontSize="12"
+                                           FontWeight="SemiBold"
+                                           Text="{Binding Value, RelativeSource={RelativeSource TemplatedParent}, StringFormat=N0}" />
+                            </Border>
+                        </Grid>
+
+                        <!-- 第 1 行：最小值 / 最大值 -->
+                        <Grid Grid.Row="1" Margin="0,2,0,0">
+                            <TextBlock Text="{Binding Minimum, RelativeSource={RelativeSource TemplatedParent}, StringFormat=N0}"
+                                       Foreground="#A79FE0"
+                                       FontSize="11"
+                                       HorizontalAlignment="Left" />
+                            <TextBlock Text="{Binding Maximum, RelativeSource={RelativeSource TemplatedParent}, StringFormat=N0}"
+                                       Foreground="#A79FE0"
+                                       FontSize="11"
+                                       HorizontalAlignment="Right" />
+                        </Grid>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <!-- 拖动时显示当前值气泡 -->
+                        <Trigger Property="IsThumbDragging" Value="True">
+                            <Setter TargetName="ValueTip" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                        <Trigger Property="Orientation" Value="Vertical">
+                            <Setter TargetName="PART_Track" Property="IsDirectionReversed" Value="False" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

@@ -62,11 +62,11 @@
                                Content="液体玻璃文字 Label"
                                HorizontalAlignment="Center"
                                Margin="0,0,0,8" />
-                
+
 
                         <control:LiquidGlassButton Content="液体玻璃按钮"
                                                    BackdropVisual="{Binding ElementName=ContentRoot}"
-                                                   Margin="0,0,0,8" >
+                                                   Margin="0,0,0,8">
                             <ToolTipService.ToolTip>
                                 <control:LiquidGlassToolTip Content="这是液态玻璃 ToolTip" />
                             </ToolTipService.ToolTip>
@@ -105,7 +105,6 @@
                         <control:LiquidGlassTextBox Watermark="液体玻璃文本框"
                                                     BackdropVisual="{Binding ElementName=ContentRoot}"
                                                     Margin="0,0,0,8" />
-
 
                         <!--液体玻璃 PasswordBox：点击右侧眼睛显示密码，鼠标再次移入回归暗文-->
                         <control:LiquidGlassPasswordBox Watermark="液体玻璃密码框"
@@ -214,11 +213,15 @@
                     </StackPanel>
                 </ScrollViewer>
             </control:LiquidGlassTabItem>
-            <control:LiquidGlassTabItem Header="选项卡三">
-                <TextBlock Text="第三个选项卡的玻璃内容"
-                           Style="{StaticResource LiquidGlassTextBlockStyle}"
-                           HorizontalAlignment="Center"
-                           VerticalAlignment="Center" />
+            <control:LiquidGlassTabItem Header="扩展控件">
+                <ScrollViewer>
+                    <StackPanel>
+                        <!--液体玻璃 SearchBox：输入后右侧出现清空按钮，点击清空文本-->
+                        <control:LiquidGlassSearchBox Watermark="液体玻璃搜索框"
+                                                      BackdropVisual="{Binding ElementName=ContentRoot}"
+                                                      Margin="0,0,0,8" />
+                    </StackPanel>
+                </ScrollViewer>
             </control:LiquidGlassTabItem>
         </control:LiquidGlassTabControl>
 

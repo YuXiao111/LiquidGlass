@@ -1,0 +1,147 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="clr-namespace:LiquidGlass.Controls">
+
+    <!-- ===== 液体玻璃搜索框（纯白色系）=====
+         用法：<control:LiquidGlassSearchBox Watermark="搜索..."
+                                            BackdropVisual="..." Text="..." />
+         右侧清空按钮仅在有文本时显示，点击清空 Text。
+         FrostLayer / GlassCard / TintLayer / WatermarkLayer / ClearButtonArea 由控件代码处理。
+         右侧 Padding 留出 40 单位空间，避免文本被清空按钮遮挡。 -->
+    <Style TargetType="{x:Type local:LiquidGlassSearchBox}">
+        <Setter Property="Width" Value="260" />
+        <Setter Property="Height" Value="44" />
+        <Setter Property="CornerRadius" Value="12" />
+        <Setter Property="Foreground" Value="#FFFFFF" />
+        <Setter Property="CaretBrush" Value="#FFFFFF" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="FrostRadius" Value="1.5" />
+        <Setter Property="BezelWidth" Value="18" />
+        <Setter Property="Padding" Value="14,0,40,0" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type local:LiquidGlassSearchBox}">
+                    <Grid x:Name="RootGrid" ClipToBounds="False">
+                        <!-- 玻璃三层 -->
+                        <Grid x:Name="GlassLayer">
+                            <Border x:Name="FrostLayer"
+                                    Margin="-12"
+                                    IsHitTestVisible="False">
+                                <Border.Background>
+                                    <VisualBrush Stretch="Fill"
+                                                 ViewboxUnits="Absolute"
+                                                 ViewportUnits="Absolute" />
+                                </Border.Background>
+                                <Border.Clip>
+                                    <RectangleGeometry Rect="12,12,260,44"
+                                                       RadiusX="12"
+                                                       RadiusY="12" />
+                                </Border.Clip>
+                                <Border.Effect>
+                                    <BlurEffect Radius="1.5" />
+                                </Border.Effect>
+                            </Border>
+
+                            <Border x:Name="GlassCard"
+                                    CornerRadius="12"
+                                    ClipToBounds="True"
+                                    SnapsToDevicePixels="True">
+                                <Border.Background>
+                                    <VisualBrush Stretch="Fill"
+                                                 ViewboxUnits="Absolute"
+                                                 ViewportUnits="Absolute" />
+                                </Border.Background>
+                                <Border.Effect>
+                                    <local:GlassyEffect />
+                                </Border.Effect>
+                            </Border>
+
+                            <Border x:Name="TintLayer"
+                                    CornerRadius="12"
+                                    ClipToBounds="True"
+                                    IsHitTestVisible="False">
+                                <Border.Background>
+                                    <SolidColorBrush Color="#40FFFFFF" />
+                                </Border.Background>
+                            </Border>
+                        </Grid>
+
+                        <!-- 水印提示：Text 为空时显示 -->
+                        <Border x:Name="WatermarkLayer"
+                                IsHitTestVisible="False"
+                                Padding="{TemplateBinding Padding}"
+                                VerticalAlignment="Center">
+                            <TextBlock Text="{TemplateBinding Watermark}"
+                                       Foreground="#B0FFFFFF"
+                                       FontSize="{TemplateBinding FontSize}"
+                                       Margin="15 0" />
+                        </Border>
+
+                        <!-- 可编辑文本区域 -->
+                        <ScrollViewer x:Name="PART_ContentHost"
+                                      Margin="{TemplateBinding Padding}"
+                                      VerticalAlignment="Center"
+                                      Focusable="False"
+                                      HorizontalScrollBarVisibility="Hidden"
+                                      VerticalScrollBarVisibility="Hidden" />
+
+                        <!-- 清空按钮区域：圆形玻璃底 + × 图标，透明按钮覆盖接收点击 -->
+                        <Grid x:Name="ClearButtonArea"
+                              HorizontalAlignment="Right"
+                              VerticalAlignment="Center"
+                              Width="28"
+                              Height="28"
+                              Margin="0,0,8,0"
+                              Visibility="Collapsed">
+                            <Border CornerRadius="14"
+                                    Background="#30FFFFFF"
+                                    IsHitTestVisible="False">
+                                <Path Data="M 5,5 L 13,13 M 13,5 L 5,13"
+                                      Stroke="#E0FFFFFF"
+                                      StrokeThickness="1.6"
+                                      StrokeStartLineCap="Round"
+                                      StrokeEndLineCap="Round"
+                                      Stretch="Uniform"
+                                      Width="12"
+                                      Height="12"
+                                      IsHitTestVisible="False" />
+                            </Border>
+                            <Button x:Name="PART_ClearButton"
+                                    Background="Transparent"
+                                    BorderThickness="0"
+                                    Cursor="Hand"
+                                    ToolTip="清空">
+                                <Button.Template>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border Background="Transparent" />
+                                    </ControlTemplate>
+                                </Button.Template>
+                            </Button>
+                        </Grid>
+
+                        <!-- 聚焦：白色边框略亮 -->
+                        <Border x:Name="FocusRing"
+                                CornerRadius="12"
+                                BorderBrush="#80FFFFFF"
+                                BorderThickness="1.5"
+                                IsHitTestVisible="False"
+                                Visibility="Collapsed" />
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                            <Setter TargetName="FocusRing" Property="Visibility" Value="Visible" />
+                            <Setter TargetName="TintLayer" Property="Background">
+                                <Setter.Value>
+                                    <SolidColorBrush Color="#60FFFFFF" />
+                                </Setter.Value>
+                            </Setter>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Opacity" Value="0.5" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

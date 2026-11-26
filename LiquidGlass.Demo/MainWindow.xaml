@@ -259,6 +259,15 @@
                                                    Content="显示液态玻璃 Dialog"
                                                    BackdropVisual="{Binding ElementName=ContentRoot}"
                                                    Margin="0,0,0,8" />
+
+                        <!--液体玻璃 NumericUpDown：长按上下按钮连续增减，也可直接输入-->
+                        <control:LiquidGlassNumericUpDown Value="5"
+                                                          Minimum="-10"
+                                                          Maximum="9"
+                                                          Increment="1"
+                                                          DecimalPlaces="0"
+                                                          BackdropVisual="{Binding ElementName=ContentRoot}"
+                                                          Margin="0,0,0,8" />
                     </StackPanel>
                 </ScrollViewer>
             </control:LiquidGlassTabItem>

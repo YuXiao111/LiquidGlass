@@ -1,0 +1,179 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="clr-namespace:LiquidGlass.Controls">
+
+    <!-- 上下微调按钮：带 x:Key，不影响全局 RepeatButton -->
+    <Style x:Key="LiquidGlassNumericSpinButtonStyle" TargetType="{x:Type RepeatButton}">
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Delay" Value="400" />
+        <Setter Property="Interval" Value="60" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type RepeatButton}">
+                    <Border x:Name="SpinBorder"
+                            CornerRadius="4"
+                            Background="#30FFFFFF">
+                        <ContentPresenter HorizontalAlignment="Center"
+                                          VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="SpinBorder"
+                                    Property="Background"
+                                    Value="#5050B5FF" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="SpinBorder"
+                                    Property="Background"
+                                    Value="#8060A5FA" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ===== 液体玻璃 NumericUpDown（纯白色系）=====
+         用法：<control:LiquidGlassNumericUpDown Value="5" Minimum="0" Maximum="10"
+                                                   Increment="1" DecimalPlaces="0"
+                                                   BackdropVisual="..." />
+         右侧上下 RepeatButton 长按连续增减；也可输入数字，回车/失焦提交。
+         FrostLayer / GlassCard / TintLayer / PART_TextBox 等由控件代码处理。 -->
+    <Style TargetType="{x:Type local:LiquidGlassNumericUpDown}">
+        <Setter Property="Width" Value="260" />
+        <Setter Property="Height" Value="44" />
+        <Setter Property="CornerRadius" Value="12" />
+        <Setter Property="Foreground" Value="#FFFFFF" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="FrostRadius" Value="1.5" />
+        <Setter Property="BezelWidth" Value="18" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type local:LiquidGlassNumericUpDown}">
+                    <Grid x:Name="RootGrid" ClipToBounds="False">
+                        <!-- 玻璃三层 -->
+                        <Grid x:Name="GlassLayer">
+                            <Border x:Name="FrostLayer"
+                                    Margin="-12"
+                                    IsHitTestVisible="False">
+                                <Border.Background>
+                                    <VisualBrush Stretch="Fill"
+                                                 ViewboxUnits="Absolute"
+                                                 ViewportUnits="Absolute" />
+                                </Border.Background>
+                                <Border.Clip>
+                                    <RectangleGeometry Rect="12,12,260,44"
+                                                       RadiusX="12"
+                                                       RadiusY="12" />
+                                </Border.Clip>
+                                <Border.Effect>
+                                    <BlurEffect Radius="1.5" />
+                                </Border.Effect>
+                            </Border>
+
+                            <Border x:Name="GlassCard"
+                                    CornerRadius="12"
+                                    ClipToBounds="True"
+                                    SnapsToDevicePixels="True">
+                                <Border.Background>
+                                    <VisualBrush Stretch="Fill"
+                                                 ViewboxUnits="Absolute"
+                                                 ViewportUnits="Absolute" />
+                                </Border.Background>
+                                <Border.Effect>
+                                    <local:GlassyEffect />
+                                </Border.Effect>
+                            </Border>
+
+                            <Border x:Name="TintLayer"
+                                    CornerRadius="12"
+                                    ClipToBounds="True"
+                                    IsHitTestVisible="False">
+                                <Border.Background>
+                                    <SolidColorBrush Color="#40FFFFFF" />
+                                </Border.Background>
+                            </Border>
+                        </Grid>
+
+                        <!-- 数字输入框：文字由代码同步，右侧留出微调按钮空间 -->
+                        <TextBox x:Name="PART_TextBox"
+                                 Margin="14,0,42,0"
+                                 VerticalContentAlignment="Center"
+                                 Foreground="#FFFFFF"
+                                 CaretBrush="#FFFFFF"
+                                 FontSize="{TemplateBinding FontSize}"
+                                 Background="Transparent"
+                                 BorderBrush="Transparent"
+                                 BorderThickness="0"
+                                 HorizontalContentAlignment="Left"
+                                 TextAlignment="Left" />
+
+                        <!-- 上下微调按钮 -->
+                        <Grid HorizontalAlignment="Right"
+                              VerticalAlignment="Center"
+                              Width="24"
+                              Height="32"
+                              Margin="0,0,8,0">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="2" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+                            <RepeatButton x:Name="PART_UpButton"
+                                          Grid.Row="0"
+                                          Style="{StaticResource LiquidGlassNumericSpinButtonStyle}">
+                                <Path Data="M 1,6 L 5,2 L 9,6"
+                                      Stroke="#E0FFFFFF"
+                                      StrokeThickness="1.6"
+                                      StrokeLineJoin="Round"
+                                      StrokeStartLineCap="Round"
+                                      StrokeEndLineCap="Round"
+                                      Stretch="Uniform"
+                                      Width="10"
+                                      Height="6"
+                                      IsHitTestVisible="False" />
+                            </RepeatButton>
+                            <RepeatButton x:Name="PART_DownButton"
+                                          Grid.Row="2"
+                                          Style="{StaticResource LiquidGlassNumericSpinButtonStyle}">
+                                <Path Data="M 1,2 L 5,6 L 9,2"
+                                      Stroke="#E0FFFFFF"
+                                      StrokeThickness="1.6"
+                                      StrokeLineJoin="Round"
+                                      StrokeStartLineCap="Round"
+                                      StrokeEndLineCap="Round"
+                                      Stretch="Uniform"
+                                      Width="10"
+                                      Height="6"
+                                      IsHitTestVisible="False" />
+                            </RepeatButton>
+                        </Grid>
+
+                        <!-- 聚焦环 -->
+                        <Border x:Name="FocusRing"
+                                CornerRadius="12"
+                                BorderBrush="#80FFFFFF"
+                                BorderThickness="1.5"
+                                IsHitTestVisible="False"
+                                Visibility="Collapsed" />
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                            <Setter TargetName="FocusRing" Property="Visibility" Value="Visible" />
+                            <Setter TargetName="TintLayer" Property="Background">
+                                <Setter.Value>
+                                    <SolidColorBrush Color="#60FFFFFF" />
+                                </Setter.Value>
+                            </Setter>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Opacity" Value="0.5" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

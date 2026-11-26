@@ -80,7 +80,11 @@
                   Width="560"
                   Height="86"
                   VerticalAlignment="Top">
-                <Path Data="M 0,0 L 560,0 L 510,86 L 50,86 Z"
+                <!-- 下边两角用 Q（二次贝塞尔）做圆弧过渡：
+                     斜边先回退到 (517,74)/(43,74)，再以原尖角 (510,86)/(50,86)
+                     为控制点圆滑拐到底边 (496,86)/(64,86)，圆角半径约 14。
+                     数值往中间推得越多，过渡越圆润。 -->
+                <Path Data="M 0,0 L 560,0 L 517,74 Q 510,86 496,86 L 64,86 Q 50,86 43,74 Z"
                       Stroke="#A7EDFF"
                       StrokeThickness="1.6"
                       StrokeLineJoin="Round"
@@ -102,15 +106,6 @@
                                           Opacity="0.7" />
                     </Path.Effect>
                 </Path>
-
-                <!-- 顶部高光 / 底部亮边 -->
-                <Path Data="M 8,2 L 552,2"
-                      Stroke="#E8FCFF"
-                      StrokeThickness="1.2" />
-                <Path Data="M 50,84 L 510,84"
-                      Stroke="#7FE2FF"
-                      StrokeThickness="1.2"
-                      Opacity="0.8" />
 
                 <!-- 标题文字：改 Text 即可换标题 -->
                 <TextBlock Text="XX智慧大屏"

@@ -247,6 +247,12 @@
                                                    BackdropVisual="{Binding ElementName=ContentRoot}"
                                                    Margin="0,0,0,8"
                                                    Cursor="Hand" />
+
+                        <!--连续点击可在窗体顶部堆叠多条 Growl，新通知置顶、旧通知下移-->
+                        <control:LiquidGlassButton x:Name="GrowlTriggerButton"
+                                                   Content="显示液态玻璃 Growl"
+                                                   BackdropVisual="{Binding ElementName=ContentRoot}"
+                                                   Margin="0,0,0,8" />
                     </StackPanel>
                 </ScrollViewer>
             </control:LiquidGlassTabItem>
@@ -257,6 +263,12 @@
                                   BackdropVisual="{Binding ElementName=ContentRoot}"
                                   Duration="3"
                                   Margin="0,0,70,70" />
+
+        <!-- 液体玻璃 Growl 宿主：窗体顶部居中，新通知置顶，3 秒后自动消失 -->
+        <control:LiquidGlassGrowlHost x:Name="DemoGrowlHost"
+                                      BackdropVisual="{Binding ElementName=ContentRoot}"
+                                      Duration="3"
+                                      Margin="0,70,0,0" />
 
     </Grid>
 </control:LiquidGlassWindow>

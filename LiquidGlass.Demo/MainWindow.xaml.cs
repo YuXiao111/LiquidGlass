@@ -23,6 +23,8 @@ namespace LiquidGlass.Demo
         /// </summary>
         public ObservableCollection<GlassRow> GlassRows { get; }
 
+        private int _growlIndex;
+
         public MainWindow()
         {
             InitializeComponent();
@@ -48,6 +50,10 @@ namespace LiquidGlass.Demo
             // 点击按钮弹出液态玻璃 Toast 通知
             ToastTriggerButton.Click += (_, _) =>
                 DemoToast.Show("操作成功：这是一条液态玻璃 Toast 通知");
+
+            // 每次点击在窗体顶部插入一条 Growl，新通知置顶、旧通知被挤下
+            GrowlTriggerButton.Click += (_, _) =>
+                DemoGrowlHost.Show($"第 {++_growlIndex} 条 Growl 通知，3 秒后自动消失");
         }
     }
 }

@@ -106,6 +106,18 @@
                                                     BackdropVisual="{Binding ElementName=ContentRoot}"
                                                     Margin="0,0,0,8" />
 
+                        <!--液体玻璃 RichTextBox：内容为 FlowDocument，文档为空时显示水印-->
+                        <control:LiquidGlassRichTextBox Watermark="液体玻璃富文本框"
+                                                        BackdropVisual="{Binding ElementName=ContentRoot}"
+                                                        Margin="0,0,0,8">
+                            <FlowDocument>
+                                <Paragraph>
+                                    <Run Text="液体玻璃 " />
+                                    <Run Text="RichTextBox" FontWeight="Bold" />
+                                </Paragraph>
+                            </FlowDocument>
+                        </control:LiquidGlassRichTextBox>
+
                         <!--液体玻璃 PasswordBox：点击右侧眼睛显示密码，鼠标再次移入回归暗文-->
                         <control:LiquidGlassPasswordBox Watermark="液体玻璃密码框"
                                                         BackdropVisual="{Binding ElementName=ContentRoot}"

@@ -1,0 +1,113 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="clr-namespace:LiquidGlass.Controls">
+
+    <!-- ===== 液体玻璃 RichTextBox（纯白色系）=====
+         用法：<control:LiquidGlassRichTextBox Watermark="请输入内容"
+                                              BackdropVisual="...">
+                   <FlowDocument>...</FlowDocument>
+               </control:LiquidGlassRichTextBox>
+         内容由 PART_ContentHost 承载，水印在文档为空时显示。
+         FrostLayer / GlassCard / TintLayer / WatermarkLayer 由控件代码处理。 -->
+    <Style TargetType="{x:Type local:LiquidGlassRichTextBox}">
+        <Setter Property="Width" Value="260" />
+        <Setter Property="Height" Value="120" />
+        <Setter Property="CornerRadius" Value="12" />
+        <Setter Property="Foreground" Value="#FFFFFF" />
+        <Setter Property="CaretBrush" Value="#FFFFFF" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="FrostRadius" Value="1.5" />
+        <Setter Property="BezelWidth" Value="18" />
+        <Setter Property="Padding" Value="14,10,14,10" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type local:LiquidGlassRichTextBox}">
+                    <Grid x:Name="RootGrid" ClipToBounds="False">
+                        <!-- 玻璃三层 -->
+                        <Grid x:Name="GlassLayer">
+                            <Border x:Name="FrostLayer"
+                                    Margin="-12"
+                                    IsHitTestVisible="False">
+                                <Border.Background>
+                                    <VisualBrush Stretch="Fill"
+                                                 ViewboxUnits="Absolute"
+                                                 ViewportUnits="Absolute" />
+                                </Border.Background>
+                                <Border.Clip>
+                                    <RectangleGeometry Rect="12,12,260,120"
+                                                       RadiusX="12"
+                                                       RadiusY="12" />
+                                </Border.Clip>
+                                <Border.Effect>
+                                    <BlurEffect Radius="1.5" />
+                                </Border.Effect>
+                            </Border>
+
+                            <Border x:Name="GlassCard"
+                                    CornerRadius="12"
+                                    ClipToBounds="True"
+                                    SnapsToDevicePixels="True">
+                                <Border.Background>
+                                    <VisualBrush Stretch="Fill"
+                                                 ViewboxUnits="Absolute"
+                                                 ViewportUnits="Absolute" />
+                                </Border.Background>
+                                <Border.Effect>
+                                    <local:GlassyEffect />
+                                </Border.Effect>
+                            </Border>
+
+                            <Border x:Name="TintLayer"
+                                    CornerRadius="12"
+                                    ClipToBounds="True"
+                                    IsHitTestVisible="False">
+                                <Border.Background>
+                                    <SolidColorBrush Color="#40FFFFFF" />
+                                </Border.Background>
+                            </Border>
+                        </Grid>
+
+                        <!-- 水印提示：文档为空时显示（顶部对齐，富文本多行） -->
+                        <Border x:Name="WatermarkLayer"
+                                IsHitTestVisible="False"
+                                Padding="{TemplateBinding Padding}"
+                                VerticalAlignment="Top">
+                            <TextBlock Text="{TemplateBinding Watermark}"
+                                       Foreground="#B0FFFFFF"
+                                       FontSize="{TemplateBinding FontSize}" Margin="20 10" />
+                        </Border>
+
+                        <!-- 富文本内容宿主：名称必须为 PART_ContentHost -->
+                        <ScrollViewer x:Name="PART_ContentHost"
+                                      Margin="{TemplateBinding Padding}"
+                                      Focusable="False"
+                                      HorizontalScrollBarVisibility="Disabled"
+                                      VerticalScrollBarVisibility="Auto"
+                                      CanContentScroll="True" />
+
+                        <!-- 聚焦：白色边框略亮 -->
+                        <Border x:Name="FocusRing"
+                                CornerRadius="12"
+                                BorderBrush="#80FFFFFF"
+                                BorderThickness="1.5"
+                                IsHitTestVisible="False"
+                                Visibility="Collapsed" />
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                            <Setter TargetName="FocusRing" Property="Visibility" Value="Visible" />
+                            <Setter TargetName="TintLayer" Property="Background">
+                                <Setter.Value>
+                                    <SolidColorBrush Color="#60FFFFFF" />
+                                </Setter.Value>
+                            </Setter>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Opacity" Value="0.5" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

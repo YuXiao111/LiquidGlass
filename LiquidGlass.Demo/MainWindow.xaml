@@ -9,7 +9,8 @@
                            Height="600"
                            Width="1000"
                            WindowBorderBrush="#305A6A9A"
-                           WindowBorderThickness="2"
+                           WindowBorderThickness="1"
+                           Icon="/LiquidGlass;component/Assets/Image/LiquidGlass.ico"
                            TitleBarBackground="#305A6A9A">
     <Grid>
 

@@ -8,10 +8,14 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Remove="Assets\Image\LiquidGlass.ico" />
+    <None Remove="Assets\Image\LiquidGlass.png" />
     <None Remove="Assets\PS\GlassyEffect.ps" />
   </ItemGroup>
 
   <ItemGroup>
+    <Resource Include="Assets\Image\LiquidGlass.ico" />
+    <Resource Include="Assets\Image\LiquidGlass.png" />
     <Resource Include="Assets\PS\GlassyEffect.ps" />
   </ItemGroup>
 

@@ -25,5 +25,128 @@
                               Offset="1" />
             </RadialGradientBrush>
         </Grid.Background>
+
+        <!-- ===== 顶部标题栏：中间 Path 梯形 + 左右虚线 =====
+             三列布局：两侧 * 随窗体宽度自适应，中间 560 为梯形宽度；
+             梯形几何在下方 Path 的 Data 里：上宽 560、下宽 460（左右各内收 50）、高 86。 -->
+        <Grid x:Name="HeaderBar"
+              Height="96"
+              VerticalAlignment="Top"
+              Margin="32,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="560" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- 左侧：水平虚线 + 靠近梯形处向上折的斜线 -->
+            <Grid x:Name="LeftDashHost"
+                  Grid.Column="0"
+                  Height="96"
+                  VerticalAlignment="Top">
+                <Line X1="0"
+                      Y1="62"
+                      X2="{Binding ActualWidth, ElementName=LeftDashHost}"
+                      Y2="62"
+                      Stroke="#D6F6FF"
+                      StrokeThickness="1.4"
+                      StrokeDashArray="8 6"
+                      Opacity="0.9"
+                      HorizontalAlignment="Left"
+                      VerticalAlignment="Top" />
+                <Path Data="M 0,30 L 60,0"
+                      Width="60"
+                      Height="30"
+                      Stretch="None"
+                      Stroke="#D6F6FF"
+                      StrokeThickness="1.4"
+                      Opacity="0.9"
+                      HorizontalAlignment="Right"
+                      VerticalAlignment="Top"
+                      Margin="0,32,-16,0" />
+            </Grid>
+
+            <!-- 中间：梯形标题牌 -->
+            <Grid Grid.Column="1"
+                  Width="560"
+                  Height="86"
+                  VerticalAlignment="Top">
+                <Path Data="M 0,0 L 560,0 L 510,86 L 50,86 Z"
+                      Stroke="#A7EDFF"
+                      StrokeThickness="1.6"
+                      StrokeLineJoin="Round"
+                      Margin="50,0,50,10"
+                      Stretch="Fill">
+                    <Path.Fill>
+                        <LinearGradientBrush StartPoint="0,0"
+                                             EndPoint="0,1">
+                            <GradientStop Color="#4981B4"
+                                          Offset="0.6" />
+                            <GradientStop Color="#A7DEF3"
+                                          Offset="1" />
+                        </LinearGradientBrush>
+                    </Path.Fill>
+                    <Path.Effect>
+                        <DropShadowEffect Color="#3FC8FF"
+                                          BlurRadius="16"
+                                          ShadowDepth="0"
+                                          Opacity="0.7" />
+                    </Path.Effect>
+                </Path>
+
+                <!-- 顶部高光 / 底部亮边 -->
+                <Path Data="M 8,2 L 552,2"
+                      Stroke="#E8FCFF"
+                      StrokeThickness="1.2" />
+                <Path Data="M 50,84 L 510,84"
+                      Stroke="#7FE2FF"
+                      StrokeThickness="1.2"
+                      Opacity="0.8" />
+
+                <!-- 标题文字：改 Text 即可换标题 -->
+                <TextBlock Text="XX智慧大屏"
+                           Foreground="#F6FDFF"
+                           FontFamily="Microsoft YaHei"
+                           FontSize="30"
+                           FontWeight="Bold"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"
+                           Margin="0,-8,0,0">
+                    <TextBlock.Effect>
+                        <DropShadowEffect Color="#4FCBFF"
+                                          BlurRadius="10"
+                                          ShadowDepth="0"
+                                          Opacity="0.9" />
+                    </TextBlock.Effect>
+                </TextBlock>
+            </Grid>
+
+            <!-- 右侧：与左侧镜像 -->
+            <Grid x:Name="RightDashHost"
+                  Grid.Column="2"
+                  Height="96"
+                  VerticalAlignment="Top">
+                <Line X1="0"
+                      Y1="62"
+                      X2="{Binding ActualWidth, ElementName=RightDashHost}"
+                      Y2="62"
+                      Stroke="#D6F6FF"
+                      StrokeThickness="1.4"
+                      StrokeDashArray="8 6"
+                      Opacity="0.9"
+                      HorizontalAlignment="Left"
+                      VerticalAlignment="Top" />
+                <Path Data="M 0,0 L 60,30"
+                      Width="60"
+                      Height="30"
+                      Stretch="None"
+                      Stroke="#D6F6FF"
+                      StrokeThickness="1.4"
+                      Opacity="0.9"
+                      HorizontalAlignment="Left"
+                      VerticalAlignment="Top"
+                      Margin="-16,32,0,0" />
+            </Grid>
+        </Grid>
     </Grid>
 </hc:BlurWindow>

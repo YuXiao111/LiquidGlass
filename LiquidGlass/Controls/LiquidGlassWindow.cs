@@ -1,16 +1,42 @@
 using System;
+using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
+using System.Windows.Interop;
 using System.Windows.Media;
 
 namespace LiquidGlass.Controls
 {
     /// <summary>
     /// 圆角窗体（无液态玻璃效果）。带自定义标题栏（可拖动、双击最大化、
-    /// 最小化/最大化/关闭按钮）、圆角与可配置边框/标题栏颜色。
+    /// 最小化/最大化/关闭按钮）、圆角、可拖拽边缘缩放与可配置边框/标题栏颜色。
     /// </summary>
     public class LiquidGlassWindow : Window
     {
+        private const int WM_SETCURSOR = 0x0020;
+        private const int WM_NCHITTEST = 0x0084;
+        private const int WM_NCLBUTTONDOWN = 0x00A1;
+        private const int WM_SYSCOMMAND = 0x0112;
+
+        private const int HTCLIENT = 1;
+        private const int HTLEFT = 10;
+        private const int HTRIGHT = 11;
+        private const int HTTOP = 12;
+        private const int HTTOPLEFT = 13;
+        private const int HTTOPRIGHT = 14;
+        private const int HTBOTTOM = 15;
+        private const int HTBOTTOMLEFT = 16;
+        private const int HTBOTTOMRIGHT = 17;
+
+        // SC_SIZE + WMSZ_* 进入系统标准的缩放消息循环
+        private const int SC_SIZE = 0xF000;
+
+        [DllImport("user32.dll")]
+        private static extern IntPtr SendMessage(IntPtr hWnd, int msg, IntPtr wParam, IntPtr lParam);
+
+        private HwndSource? _hwndSource;
+
         static LiquidGlassWindow()
         {
             DefaultStyleKeyProperty.OverrideMetadata(
@@ -80,12 +106,38 @@ namespace LiquidGlass.Controls
             set => SetValue(TitleBarBackgroundProperty, value);
         }
 
+        /// <summary>四边/四角的拖拽缩放热区宽度（DIP）。设为 0 可关闭缩放。</summary>
+        public static readonly DependencyProperty ResizeBorderThicknessProperty =
+            DependencyProperty.Register(nameof(ResizeBorderThickness), typeof(Thickness),
+                typeof(LiquidGlassWindow),
+                new FrameworkPropertyMetadata(new Thickness(6)));
+
+        public Thickness ResizeBorderThickness
+        {
+            get => (Thickness)GetValue(ResizeBorderThicknessProperty);
+            set => SetValue(ResizeBorderThicknessProperty, value);
+        }
+
         #endregion
 
         private Grid? _root;
         private RectangleGeometry? _rootClip;
         private Border? _titleBar;
         private Border? _windowBorder;
+
+        protected override void OnSourceInitialized(EventArgs e)
+        {
+            base.OnSourceInitialized(e);
+            _hwndSource = PresentationSource.FromVisual(this) as HwndSource;
+            _hwndSource?.AddHook(WndProcHook);
+        }
+
+        protected override void OnClosed(EventArgs e)
+        {
+            _hwndSource?.RemoveHook(WndProcHook);
+            _hwndSource = null;
+            base.OnClosed(e);
+        }
 
         public override void OnApplyTemplate()
         {
@@ -174,5 +226,119 @@ namespace LiquidGlass.Controls
                 _windowBorder.CornerRadius = CornerRadius;
             }
         }
+
+        #region 边缘拖拽缩放
+
+        /// <summary>最大化、最小化或 NoResize / CanMinimize 时不允许缩放。</summary>
+        private bool CanResize =>
+            WindowState == WindowState.Normal &&
+            ResizeMode is System.Windows.ResizeMode.CanResize or System.Windows.ResizeMode.CanResizeWithGrip;
+
+        private IntPtr WndProcHook(IntPtr hwnd, int msg, IntPtr wParam, IntPtr lParam, ref bool handled)
+        {
+            switch (msg)
+            {
+                case WM_NCHITTEST:
+                    // 把边缘/四角报告成系统非客户区，系统据此给出缩放光标和拖动行为
+                    int hit = HitTestResizeBorder(lParam);
+                    if (hit != HTCLIENT)
+                    {
+                        handled = true;
+                        return new IntPtr(hit);
+                    }
+                    break;
+
+                case WM_NCLBUTTONDOWN:
+                    int ncHit = unchecked((int)wParam.ToInt64()) & 0xFFFF;
+                    if (ncHit >= HTLEFT && ncHit <= HTBOTTOMRIGHT && CanResize)
+                    {
+                        // 命中码 10~17 恰好对应 WMSZ_LEFT~WMSZ_BOTTOMRIGHT(1~8)
+                        SendMessage(hwnd, WM_SYSCOMMAND, new IntPtr(SC_SIZE + ncHit - 9), IntPtr.Zero);
+                        handled = true;
+                    }
+                    break;
+
+                case WM_SETCURSOR:
+                    if (wParam == hwnd)
+                    {
+                        int cursorHit = unchecked((int)lParam.ToInt64()) & 0xFFFF;
+                        Cursor? cursor = GetResizeCursor(cursorHit);
+                        if (cursor != null)
+                        {
+                            Mouse.SetCursor(cursor);
+                            handled = true;
+                            return new IntPtr(1);
+                        }
+                    }
+                    break;
+            }
+
+            return IntPtr.Zero;
+        }
+
+        private int HitTestResizeBorder(IntPtr lParam)
+        {
+            var border = ResizeBorderThickness;
+            if (!CanResize ||
+                (border.Left <= 0 && border.Top <= 0 && border.Right <= 0 && border.Bottom <= 0))
+            {
+                return HTCLIENT;
+            }
+
+            // WM_NCHITTEST 的 lParam 是屏幕坐标（低字 X、高字 Y，可能为负）
+            long packed = lParam.ToInt64();
+            int screenX = unchecked((short)(packed & 0xFFFF));
+            int screenY = unchecked((short)((packed >> 16) & 0xFFFF));
+
+            Point point;
+            try
+            {
+                point = PointFromScreen(new Point(screenX, screenY));
+            }
+            catch (InvalidOperationException)
+            {
+                return HTCLIENT;
+            }
+
+            double width = ActualWidth;
+            double height = ActualHeight;
+            if (width <= 0 || height <= 0)
+            {
+                return HTCLIENT;
+            }
+
+            // 标题栏右上角是窗口按钮，避免缩放热区吞掉按钮点击
+            double captionHeight = _titleBar?.ActualHeight ?? 42;
+            if (point.Y < captionHeight && point.X > width - 110)
+            {
+                return HTCLIENT;
+            }
+
+            bool left = point.X >= 0 && point.X <= border.Left;
+            bool right = point.X <= width && point.X >= width - border.Right;
+            bool top = point.Y >= 0 && point.Y <= border.Top;
+            bool bottom = point.Y <= height && point.Y >= height - border.Bottom;
+
+            if (top && left) return HTTOPLEFT;
+            if (top && right) return HTTOPRIGHT;
+            if (bottom && left) return HTBOTTOMLEFT;
+            if (bottom && right) return HTBOTTOMRIGHT;
+            if (left) return HTLEFT;
+            if (right) return HTRIGHT;
+            if (top) return HTTOP;
+            if (bottom) return HTBOTTOM;
+            return HTCLIENT;
+        }
+
+        private static Cursor? GetResizeCursor(int hit) => hit switch
+        {
+            HTLEFT or HTRIGHT => Cursors.SizeWE,
+            HTTOP or HTBOTTOM => Cursors.SizeNS,
+            HTTOPLEFT or HTBOTTOMRIGHT => Cursors.SizeNWSE,
+            HTTOPRIGHT or HTBOTTOMLEFT => Cursors.SizeNESW,
+            _ => null
+        };
+
+        #endregion
     }
 }

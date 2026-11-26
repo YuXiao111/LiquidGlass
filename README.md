@@ -151,13 +151,14 @@ BackdropVisual="{Binding ElementName=ContentRoot}"
 
 ### 圆角窗体
 
-`LiquidGlassWindow` 是**纯圆角窗体**（无液态玻璃效果），带自定义标题栏（可拖动、双击最大化、最小化/最大化/关闭按钮）。
+`LiquidGlassWindow` 是**纯圆角窗体**（无液态玻璃效果），带自定义标题栏（可拖动、双击最大化、最小化/最大化/关闭按钮），四边及四角可拖拽缩放（遵循 `ResizeMode`、`MinWidth`/`MaxWidth` 等约束，最大化时自动禁用）。
 
 | 属性 | 类型 | 默认值 |
 |------|------|--------|
 | `CornerRadius` | `CornerRadius` | 18 |
 | `WindowBorderBrush` | `Brush` | #605A6A9A |
 | `WindowBorderThickness` | `Thickness` | 1 |
+| `ResizeBorderThickness` | `Thickness` | 6（四边缩放热区宽度，设为 0 关闭） |
 | `TitleBarBackground` | `Brush` | #FF303A5E |
 
 设置 `TitleBarBackground` 会同步改变边框与主体色调。作为主窗体使用：

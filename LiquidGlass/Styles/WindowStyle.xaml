@@ -55,6 +55,10 @@
                 Value="None" />
         <Setter Property="AllowsTransparency"
                 Value="True" />
+        <!-- 无边框透明窗体没有系统缩放边框，四边缩放热区由 LiquidGlassWindow
+             处理 WM_NCHITTEST 提供；此值即热区宽度（DIP），设为 0 可关闭 -->
+        <Setter Property="ResizeBorderThickness"
+                Value="6" />
         <Setter Property="Background"
                 Value="Transparent" />
         <Setter Property="CornerRadius"

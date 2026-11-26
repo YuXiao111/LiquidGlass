@@ -44,6 +44,10 @@ namespace LiquidGlass.Demo
             };
 
             DataContext = this;
+
+            // 点击按钮弹出液态玻璃 Toast 通知
+            ToastTriggerButton.Click += (_, _) =>
+                DemoToast.Show("操作成功：这是一条液态玻璃 Toast 通知");
         }
     }
 }

@@ -58,7 +58,7 @@
                                    Text="液体玻璃文字 TextBlock"
                                    HorizontalAlignment="Center"
                                    Margin="0,0,0,8" />
-                  
+
                         <Label Style="{StaticResource LiquidGlassLabelStyle}"
                                Content="液体玻璃文字 Label"
                                HorizontalAlignment="Center"
@@ -107,7 +107,7 @@
                                                     BackdropVisual="{Binding ElementName=ContentRoot}"
                                                     Margin="0,0,0,8" />
 
-                        
+
                         <!--液体玻璃 DatePicker：点击右侧日历按钮展开玻璃日历面板-->
                         <control:LiquidGlassDatePicker Watermark="选择日期"
                                                        BackdropVisual="{Binding ElementName=ContentRoot}"
@@ -120,7 +120,8 @@
                             <FlowDocument>
                                 <Paragraph>
                                     <Run Text="液体玻璃 " />
-                                    <Run Text="RichTextBox" FontWeight="Bold" />
+                                    <Run Text="RichTextBox"
+                                         FontWeight="Bold" />
                                 </Paragraph>
                             </FlowDocument>
                         </control:LiquidGlassRichTextBox>
@@ -239,10 +240,23 @@
                         <control:LiquidGlassSearchBox Watermark="液体玻璃搜索框"
                                                       BackdropVisual="{Binding ElementName=ContentRoot}"
                                                       Margin="0,0,0,8" />
+
+                        <!--点击后弹出液态玻璃 Toast（浮层定义在本文件根 Grid 末尾）-->
+                        <control:LiquidGlassButton x:Name="ToastTriggerButton"
+                                                   Content="显示液态玻璃 Toast"
+                                                   BackdropVisual="{Binding ElementName=ContentRoot}"
+                                                   Margin="0,0,0,8"
+                                                   Cursor="Hand" />
                     </StackPanel>
                 </ScrollViewer>
             </control:LiquidGlassTabItem>
         </control:LiquidGlassTabControl>
+
+        <!-- 液体玻璃 Toast 浮层：默认隐藏不占布局，Duration 秒后自动淡出 -->
+        <control:LiquidGlassToast x:Name="DemoToast"
+                                  BackdropVisual="{Binding ElementName=ContentRoot}"
+                                  Duration="3"
+                                  Margin="0,0,70,70" />
 
     </Grid>
 </control:LiquidGlassWindow>

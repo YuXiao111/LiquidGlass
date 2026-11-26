@@ -8,6 +8,7 @@
         <ResourceDictionary Source="/LiquidGlass;component/Styles/ToggleButtonStyle.xaml" />
         <ResourceDictionary Source="/LiquidGlass;component/Styles/ProgressBarStyle.xaml" />
         <ResourceDictionary Source="/LiquidGlass;component/Styles/ToolTipStyle.xaml" />
+        <ResourceDictionary Source="/LiquidGlass;component/Styles/ToastStyle.xaml" />
         <ResourceDictionary Source="/LiquidGlass;component/Styles/SearchBoxStyle.xaml" />
         <ResourceDictionary Source="/LiquidGlass;component/Styles/DatePickerStyle.xaml" />
         <ResourceDictionary Source="/LiquidGlass;component/Styles/ComboBoxStyle.xaml" />

@@ -62,6 +62,7 @@
                                Content="液体玻璃文字 Label"
                                HorizontalAlignment="Center"
                                Margin="0,0,0,8" />
+                      
 
                         <control:LiquidGlassButton Content="液体玻璃按钮"
                                                    BackdropVisual="{Binding ElementName=ContentRoot}"
@@ -80,6 +81,10 @@
                                                         GroupName="GlassGroup"
                                                         BackdropVisual="{Binding ElementName=ContentRoot}"
                                                         Margin="0,0,0,8" />
+
+                        <!--液体玻璃 ToggleButton：关=蓝色 Off，开=红色 On-->
+                        <control:LiquidGlassToggleButton BackdropVisual="{Binding ElementName=ContentRoot}"
+                                                         Margin="0,0,0,8" />
 
                         <!--指定 x:Key 样式即为开关样式；不指定 Style 则为默认方框样式-->
                         <control:LiquidGlassCheckBox Style="{StaticResource LiquidGlassSwitchStyle}"

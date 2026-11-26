@@ -1,0 +1,99 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="clr-namespace:LiquidGlass.Controls">
+
+    <!-- ===== 液体玻璃切换按钮默认样式 =====
+         关闭：蓝色液态玻璃 + "Off"；开启：红色液态玻璃 + "On"。
+         模板中保留 FrostLayer / GlassCard 名称，控件代码据此替换 VisualBrush。 -->
+    <Style TargetType="{x:Type local:LiquidGlassToggleButton}">
+        <Setter Property="Width" Value="240" />
+        <Setter Property="Height" Value="72" />
+        <Setter Property="Foreground" Value="#EAF0FF" />
+        <Setter Property="FontSize" Value="18" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type local:LiquidGlassToggleButton}">
+                    <Grid x:Name="RootGrid" ClipToBounds="False">
+                        <Grid x:Name="GlassLayer">
+                            <!-- 磨砂模糊层：Visual 由控件代码在 OnApplyTemplate 中赋值 -->
+                            <Border x:Name="FrostLayer"
+                                    Margin="-24"
+                                    IsHitTestVisible="False">
+                                <Border.Background>
+                                    <VisualBrush Stretch="Fill"
+                                                 ViewboxUnits="Absolute"
+                                                 ViewportUnits="Absolute" />
+                                </Border.Background>
+                                <Border.Clip>
+                                    <RectangleGeometry Rect="24,24,240,72"
+                                                       RadiusX="18"
+                                                       RadiusY="18" />
+                                </Border.Clip>
+                                <Border.Effect>
+                                    <BlurEffect Radius="2" />
+                                </Border.Effect>
+                            </Border>
+
+                            <!-- 玻璃折射着色器层：Visual 由控件代码赋值为 FrostLayer -->
+                            <Border x:Name="GlassCard"
+                                    CornerRadius="18"
+                                    ClipToBounds="True"
+                                    SnapsToDevicePixels="True">
+                                <Border.Background>
+                                    <VisualBrush Stretch="Fill"
+                                                 ViewboxUnits="Absolute"
+                                                 ViewportUnits="Absolute" />
+                                </Border.Background>
+                                <Border.Effect>
+                                    <local:GlassyEffect CornerRadius="18"
+                                                        BezelWidth="30"
+                                                        RefractiveIndex="1.5"
+                                                        TextureSize="240,72"
+                                                        GlassCenter="120,36"
+                                                        GlassSize="240,72" />
+                                </Border.Effect>
+                            </Border>
+
+                            <!-- 色调层：默认蓝色（Off），开启时由触发器切换为红色（On） -->
+                            <Border x:Name="TintLayer"
+                                    CornerRadius="18"
+                                    ClipToBounds="True"
+                                    IsHitTestVisible="False">
+                                <Border.Background>
+                                    <SolidColorBrush Color="#5060A5FA" />
+                                </Border.Background>
+                            </Border>
+                        </Grid>
+
+                        <!-- 状态文字：默认 Off，开启时切换为 On -->
+                        <TextBlock x:Name="StateText"
+                                   Text="Off"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center" />
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <!-- 开启：红色液态玻璃 + On -->
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="TintLayer" Property="Background">
+                                <Setter.Value>
+                                    <SolidColorBrush Color="#60FF4D4D" />
+                                </Setter.Value>
+                            </Setter>
+                            <Setter TargetName="StateText" Property="Text" Value="On" />
+                        </Trigger>
+                        <!-- 按下：降低磨砂模糊，玻璃更通透 -->
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="FrostLayer" Property="Effect">
+                                <Setter.Value>
+                                    <BlurEffect Radius="0.5" />
+                                </Setter.Value>
+                            </Setter>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

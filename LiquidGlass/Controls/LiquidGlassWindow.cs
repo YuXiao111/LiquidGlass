@@ -15,6 +15,7 @@ namespace LiquidGlass.Controls
     public class LiquidGlassWindow : Window
     {
         private const int WM_SETCURSOR = 0x0020;
+        private const int WM_GETMINMAXINFO = 0x0024;
         private const int WM_NCHITTEST = 0x0084;
         private const int WM_NCLBUTTONDOWN = 0x00A1;
         private const int WM_SYSCOMMAND = 0x0112;
@@ -31,9 +32,52 @@ namespace LiquidGlass.Controls
 
         // SC_SIZE + WMSZ_* 进入系统标准的缩放消息循环
         private const int SC_SIZE = 0xF000;
+        private const uint MONITOR_DEFAULTTONEAREST = 0x00000002;
 
         [DllImport("user32.dll")]
         private static extern IntPtr SendMessage(IntPtr hWnd, int msg, IntPtr wParam, IntPtr lParam);
+
+        [DllImport("user32.dll")]
+        private static extern IntPtr MonitorFromWindow(IntPtr hwnd, uint dwFlags);
+
+        [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        private static extern bool GetMonitorInfo(IntPtr hMonitor, ref MONITORINFO lpmi);
+
+        [StructLayout(LayoutKind.Sequential)]
+        private struct WIN32POINT
+        {
+            public int X;
+            public int Y;
+        }
+
+        [StructLayout(LayoutKind.Sequential)]
+        private struct WIN32RECT
+        {
+            public int Left;
+            public int Top;
+            public int Right;
+            public int Bottom;
+        }
+
+        [StructLayout(LayoutKind.Sequential)]
+        private struct MINMAXINFO
+        {
+            public WIN32POINT ptReserved;
+            public WIN32POINT ptMaxSize;
+            public WIN32POINT ptMaxPosition;
+            public WIN32POINT ptMinTrackSize;
+            public WIN32POINT ptMaxTrackSize;
+        }
+
+        [StructLayout(LayoutKind.Sequential)]
+        private struct MONITORINFO
+        {
+            public int cbSize;
+            public WIN32RECT rcMonitor;
+            public WIN32RECT rcWork;
+            public uint dwFlags;
+        }
 
         private HwndSource? _hwndSource;
 
@@ -118,6 +162,18 @@ namespace LiquidGlass.Controls
             set => SetValue(ResizeBorderThicknessProperty, value);
         }
 
+        /// <summary>最大化时是否限制到显示器工作区（不遮挡任务栏）。</summary>
+        public static readonly DependencyProperty MaximizeToWorkAreaProperty =
+            DependencyProperty.Register(nameof(MaximizeToWorkArea), typeof(bool),
+                typeof(LiquidGlassWindow),
+                new FrameworkPropertyMetadata(true));
+
+        public bool MaximizeToWorkArea
+        {
+            get => (bool)GetValue(MaximizeToWorkAreaProperty);
+            set => SetValue(MaximizeToWorkAreaProperty, value);
+        }
+
         #endregion
 
         private Grid? _root;
@@ -130,6 +186,20 @@ namespace LiquidGlass.Controls
             base.OnSourceInitialized(e);
             _hwndSource = PresentationSource.FromVisual(this) as HwndSource;
             _hwndSource?.AddHook(WndProcHook);
+
+            // XAML 里直接写 WindowState="Maximized" 时，最大化可能发生在挂钩子之前，
+            // 重新触发一次，让系统按工作区重新计算最大化尺寸
+            if (WindowState == WindowState.Maximized && MaximizeToWorkArea)
+            {
+                Dispatcher.BeginInvoke(new Action(() =>
+                {
+                    if (WindowState == WindowState.Maximized)
+                    {
+                        WindowState = WindowState.Normal;
+                        WindowState = WindowState.Maximized;
+                    }
+                }), System.Windows.Threading.DispatcherPriority.Loaded);
+            }
         }
 
         protected override void OnClosed(EventArgs e)
@@ -238,6 +308,14 @@ namespace LiquidGlass.Controls
         {
             switch (msg)
             {
+                case WM_GETMINMAXINFO:
+                    if (MaximizeToWorkArea)
+                    {
+                        ApplyWorkAreaToMaximize(hwnd, lParam);
+                    }
+                    // 不拦截消息：WPF 仍需写入 MinWidth/MaxWidth 对应的 track size
+                    break;
+
                 case WM_NCHITTEST:
                     // 把边缘/四角报告成系统非客户区，系统据此给出缩放光标和拖动行为
                     int hit = HitTestResizeBorder(lParam);
@@ -338,6 +416,45 @@ namespace LiquidGlass.Controls
             HTTOPRIGHT or HTBOTTOMLEFT => Cursors.SizeNESW,
             _ => null
         };
+
+        #endregion
+
+        #region 最大化不遮挡任务栏
+
+        /// <summary>
+        /// WindowStyle=None 时系统默认按整块显示器（rcMonitor）最大化，会盖住任务栏。
+        /// 把 MINMAXINFO 的 ptMaxSize / ptMaxPosition 改成窗口所在显示器的工作区（rcWork），
+        /// 系统即按工作区最大化。这里全是物理像素，天然适配 DPI 缩放与多显示器。
+        /// </summary>
+        private static void ApplyWorkAreaToMaximize(IntPtr hwnd, IntPtr lParam)
+        {
+            if (lParam == IntPtr.Zero)
+            {
+                return;
+            }
+
+            IntPtr monitor = MonitorFromWindow(hwnd, MONITOR_DEFAULTTONEAREST);
+            if (monitor == IntPtr.Zero)
+            {
+                return;
+            }
+
+            var monitorInfo = new MONITORINFO
+            {
+                cbSize = Marshal.SizeOf<MONITORINFO>()
+            };
+            if (!GetMonitorInfo(monitor, ref monitorInfo))
+            {
+                return;
+            }
+
+            var info = Marshal.PtrToStructure<MINMAXINFO>(lParam);
+            info.ptMaxSize.X = monitorInfo.rcWork.Right - monitorInfo.rcWork.Left;
+            info.ptMaxSize.Y = monitorInfo.rcWork.Bottom - monitorInfo.rcWork.Top;
+            info.ptMaxPosition.X = Math.Abs(monitorInfo.rcWork.Left - monitorInfo.rcMonitor.Left);
+            info.ptMaxPosition.Y = Math.Abs(monitorInfo.rcWork.Top - monitorInfo.rcMonitor.Top);
+            Marshal.StructureToPtr(info, lParam, false);
+        }
 
         #endregion
     }

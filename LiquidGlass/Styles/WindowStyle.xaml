@@ -59,6 +59,11 @@
              处理 WM_NCHITTEST 提供；此值即热区宽度（DIP），设为 0 可关闭 -->
         <Setter Property="ResizeBorderThickness"
                 Value="6" />
+        <!-- WindowStyle=None 时系统按整块显示器最大化，会盖住任务栏；
+             LiquidGlassWindow 处理 WM_GETMINMAXINFO 把尺寸限制到显示器工作区。
+             设为 False 可恢复全屏（含任务栏）最大化 -->
+        <Setter Property="MaximizeToWorkArea"
+                Value="True" />
         <Setter Property="Background"
                 Value="Transparent" />
         <Setter Property="CornerRadius"

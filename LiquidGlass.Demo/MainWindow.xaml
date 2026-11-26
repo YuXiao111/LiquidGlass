@@ -253,6 +253,12 @@
                                                    Content="显示液态玻璃 Growl"
                                                    BackdropVisual="{Binding ElementName=ContentRoot}"
                                                    Margin="0,0,0,8" />
+
+                        <!--点击后弹出模态液态玻璃 Dialog，结果用 Toast 提示-->
+                        <control:LiquidGlassButton x:Name="DialogTriggerButton"
+                                                   Content="显示液态玻璃 Dialog"
+                                                   BackdropVisual="{Binding ElementName=ContentRoot}"
+                                                   Margin="0,0,0,8" />
                     </StackPanel>
                 </ScrollViewer>
             </control:LiquidGlassTabItem>
@@ -269,6 +275,13 @@
                                       BackdropVisual="{Binding ElementName=ContentRoot}"
                                       Duration="3"
                                       Margin="0,70,0,0" />
+
+        <!-- 液体玻璃 Dialog：放在最后以覆盖其他浮层，带半透明遮罩 -->
+        <control:LiquidGlassDialog x:Name="DemoDialog"
+                                   BackdropVisual="{Binding ElementName=ContentRoot}"
+                                   Title="液体玻璃对话框"
+                                   Message="这是一条液态玻璃 Dialog 提示消息，请选择确定或取消。"
+                                   CloseOnMaskClick="True" />
 
     </Grid>
 </control:LiquidGlassWindow>

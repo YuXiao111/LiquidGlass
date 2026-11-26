@@ -54,6 +54,18 @@ namespace LiquidGlass.Demo
             // 每次点击在窗体顶部插入一条 Growl，新通知置顶、旧通知被挤下
             GrowlTriggerButton.Click += (_, _) =>
                 DemoGrowlHost.Show($"第 {++_growlIndex} 条 Growl 通知，3 秒后自动消失");
+
+            // 弹出 Dialog 并异步等待用户选择，结果用 Toast 提示
+            DialogTriggerButton.Click += async (_, _) =>
+            {
+                var result = await DemoDialog.ShowAsync();
+                DemoToast.Show(result switch
+                {
+                    true => "Dialog：点击了确定",
+                    false => "Dialog：点击了取消",
+                    _ => "Dialog：已关闭"
+                });
+            };
         }
     }
 }

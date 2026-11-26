@@ -10,6 +10,7 @@
         <ResourceDictionary Source="/LiquidGlass;component/Styles/ToolTipStyle.xaml" />
         <ResourceDictionary Source="/LiquidGlass;component/Styles/ToastStyle.xaml" />
         <ResourceDictionary Source="/LiquidGlass;component/Styles/GrowlStyle.xaml" />
+        <ResourceDictionary Source="/LiquidGlass;component/Styles/DialogStyle.xaml" />
         <ResourceDictionary Source="/LiquidGlass;component/Styles/SearchBoxStyle.xaml" />
         <ResourceDictionary Source="/LiquidGlass;component/Styles/DatePickerStyle.xaml" />
         <ResourceDictionary Source="/LiquidGlass;component/Styles/ComboBoxStyle.xaml" />

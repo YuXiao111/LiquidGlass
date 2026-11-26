@@ -1,3 +1,4 @@
+using LiquidGlass.Extensions;
 using System;
 using System.Diagnostics;
 using System.Windows;
@@ -34,6 +35,12 @@ namespace LiquidGlass.Controls
                 BuildGlass();
                 Dispatcher.BeginInvoke(new Action(UpdateGlass), DispatcherPriority.Background);
             };
+            IsVisibleChanged += (_, e) =>
+            {
+                if (e.NewValue is bool visible && visible)
+                    Dispatcher.BeginInvoke(new Action(UpdateGlass), DispatcherPriority.Background);
+            };
+            GlassUpdateHelper.HookAutoUpdate(this, UpdateGlass);
         }
 
         #region 依赖属性

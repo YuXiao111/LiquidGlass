@@ -1,3 +1,4 @@
+using LiquidGlass.Extensions;
 using System;
 using System.Diagnostics;
 using System.Windows;
@@ -30,6 +31,20 @@ namespace LiquidGlass.Controls
                 ResolveBackdrop();
                 UpdateGlass();
             }), DispatcherPriority.Background);
+            IsVisibleChanged += (_, e) =>
+            {
+                if (e.NewValue is bool visible && visible)
+                    Dispatcher.BeginInvoke(new Action(() =>
+                    {
+                        ResolveBackdrop();
+                        UpdateGlass();
+                    }), DispatcherPriority.Background);
+            };
+            GlassUpdateHelper.HookAutoUpdate(this, () =>
+            {
+                ResolveBackdrop();
+                UpdateGlass();
+            });
         }
 
         #region 依赖属性

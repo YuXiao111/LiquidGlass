@@ -1,3 +1,4 @@
+using LiquidGlass.Extensions;
 using System;
 using System.Diagnostics;
 using System.Windows;
@@ -25,6 +26,14 @@ namespace LiquidGlass.Controls
         {
             Loaded += (_, _) => Dispatcher.BeginInvoke(
                 new Action(UpdateGlass), DispatcherPriority.Background);
+
+            // 控件从不可见变为可见时重新采样玻璃（如切换 Tab、Collapsed 恢复）
+            IsVisibleChanged += (_, e) =>
+            {
+                if (e.NewValue is bool visible && visible)
+                    Dispatcher.BeginInvoke(new Action(UpdateGlass), DispatcherPriority.Background);
+            };
+            GlassUpdateHelper.HookAutoUpdate(this, UpdateGlass);
         }
 
         #region BackdropVisual 依赖属性

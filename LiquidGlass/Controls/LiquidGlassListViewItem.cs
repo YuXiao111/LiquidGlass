@@ -1,4 +1,5 @@
-﻿using System;
+using LiquidGlass.Extensions;
+using System;
 using System.Diagnostics;
 using System.Windows;
 using System.Windows.Controls;
@@ -28,6 +29,20 @@ namespace LiquidGlass.Controls
                 ResolveBackdrop();
                 UpdateGlass();
             }), DispatcherPriority.Background);
+            IsVisibleChanged += (_, e) =>
+            {
+                if (e.NewValue is bool visible && visible)
+                    Dispatcher.BeginInvoke(new Action(() =>
+                    {
+                        ResolveBackdrop();
+                        UpdateGlass();
+                    }), DispatcherPriority.Background);
+            };
+            GlassUpdateHelper.HookAutoUpdate(this, () =>
+            {
+                ResolveBackdrop();
+                UpdateGlass();
+            });
         }
 
         #region 渚濊禆灞炴€?

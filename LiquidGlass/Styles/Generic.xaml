@@ -7,6 +7,7 @@
         <ResourceDictionary Source="/LiquidGlass;component/Styles/RadioButtonStyle.xaml" />
         <ResourceDictionary Source="/LiquidGlass;component/Styles/ToggleButtonStyle.xaml" />
         <ResourceDictionary Source="/LiquidGlass;component/Styles/ProgressBarStyle.xaml" />
+        <ResourceDictionary Source="/LiquidGlass;component/Styles/ToolTipStyle.xaml" />
         <ResourceDictionary Source="/LiquidGlass;component/Styles/ComboBoxStyle.xaml" />
         <ResourceDictionary Source="/LiquidGlass;component/Styles/TextStyle.xaml" />
         <ResourceDictionary Source="/LiquidGlass;component/Styles/BorderStyle.xaml" />

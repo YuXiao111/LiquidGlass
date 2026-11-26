@@ -66,7 +66,11 @@
 
                         <control:LiquidGlassButton Content="液体玻璃按钮"
                                                    BackdropVisual="{Binding ElementName=ContentRoot}"
-                                                   Margin="0,0,0,8" />
+                                                   Margin="0,0,0,8" >
+                            <ToolTipService.ToolTip>
+                                <control:LiquidGlassToolTip Content="这是液态玻璃 ToolTip" />
+                            </ToolTipService.ToolTip>
+                        </control:LiquidGlassButton>
                         <control:LiquidGlassCheckBox Content="液体玻璃复选框"
                                                      BackdropVisual="{Binding ElementName=ContentRoot}"
                                                      Margin="0,0,0,8" />

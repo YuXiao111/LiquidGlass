@@ -11,13 +11,18 @@
                            WindowBorderBrush="#305A6A9A"
                            WindowBorderThickness="1"
                            Icon="/LiquidGlass;component/Assets/Image/LiquidGlass.ico"
-                           TitleBarBackground="#305A6A9A">
+                           TitleBarBackground="#05050A">
     <Grid>
-
         <!-- 背景内容层：玻璃按钮背后的内容，需足够视觉辨识度以展示折射 -->
         <Grid x:Name="ContentRoot">
             <Grid.Background>
-                <SolidColorBrush Color="#101830" />
+                <LinearGradientBrush StartPoint="0,0"
+                                     EndPoint="1,1">
+                    <GradientStop Color="#5A28B4"
+                                  Offset="0" />
+                    <GradientStop Color="#C86496"
+                                  Offset="1" />
+                </LinearGradientBrush>
             </Grid.Background>
 
             <!-- 点阵背景：均匀圆点网格，玻璃边缘折射时点被向内弯折、位移一目了然 -->
@@ -45,138 +50,144 @@
         <control:LiquidGlassTabControl BackdropVisual="{Binding ElementName=ContentRoot}"
                                        Margin="50">
             <control:LiquidGlassTabItem Header="基本控件">
-                <StackPanel>
-                    <!--液体玻璃文字样式：TextBlock 与 Label-->
-                    <TextBlock Style="{StaticResource LiquidGlassTextBlockStyle}"
-                               Text="液体玻璃文字 TextBlock"
+                <ScrollViewer>
+                    <StackPanel>
+                        <!--液体玻璃文字样式：TextBlock 与 Label-->
+                        <TextBlock Style="{StaticResource LiquidGlassTextBlockStyle}"
+                                   Text="液体玻璃文字 TextBlock"
+                                   HorizontalAlignment="Center"
+                                   Margin="0,0,0,8" />
+                        <Label Style="{StaticResource LiquidGlassLabelStyle}"
+                               Content="液体玻璃文字 Label"
+                               HorizontalAlignment="Center"
                                Margin="0,0,0,8" />
-                    <Label Style="{StaticResource LiquidGlassLabelStyle}"
-                           Content="液体玻璃文字 Label"
-                           Margin="0,0,0,8" />
 
-                    <control:LiquidGlassButton Content="液体玻璃按钮"
-                                               BackdropVisual="{Binding ElementName=ContentRoot}"
-                                               Margin="0,0,0,8" />
-                    <control:LiquidGlassCheckBox Content="液体玻璃复选框"
-                                                 BackdropVisual="{Binding ElementName=ContentRoot}"
-                                                 Margin="0,0,0,8" />
+                        <control:LiquidGlassButton Content="液体玻璃按钮"
+                                                   BackdropVisual="{Binding ElementName=ContentRoot}"
+                                                   Margin="0,0,0,8" />
+                        <control:LiquidGlassCheckBox Content="液体玻璃复选框"
+                                                     BackdropVisual="{Binding ElementName=ContentRoot}"
+                                                     Margin="0,0,0,8" />
 
-                    <!--指定 x:Key 样式即为开关样式；不指定 Style 则为默认方框样式-->
-                    <control:LiquidGlassCheckBox Style="{StaticResource LiquidGlassSwitchStyle}"
-                                                 Content="液体玻璃开关"
-                                                 BackdropVisual="{Binding ElementName=ContentRoot}"
-                                                 HorizontalAlignment="Center"
-                                                 Margin="0,0,0,8" />
+                        <!--指定 x:Key 样式即为开关样式；不指定 Style 则为默认方框样式-->
+                        <control:LiquidGlassCheckBox Style="{StaticResource LiquidGlassSwitchStyle}"
+                                                     Content="液体玻璃开关"
+                                                     BackdropVisual="{Binding ElementName=ContentRoot}"
+                                                     HorizontalAlignment="Center"
+                                                     Margin="0,0,0,8" />
 
-                    <!--液体玻璃 TextBox：支持水印提示-->
-                    <control:LiquidGlassTextBox Watermark="请输入内容（液体玻璃输入框）"
-                                                BackdropVisual="{Binding ElementName=ContentRoot}"
-                                                Margin="0,0,0,8" />
-
-
-                    <!--液体玻璃 PasswordBox：点击右侧眼睛显示密码，鼠标再次移入回归暗文-->
-                    <control:LiquidGlassPasswordBox Watermark="请输入密码"
+                        <!--液体玻璃 TextBox：支持水印提示-->
+                        <control:LiquidGlassTextBox Watermark="液体玻璃文本框"
                                                     BackdropVisual="{Binding ElementName=ContentRoot}"
                                                     Margin="0,0,0,8" />
 
-                    <!-- 液体玻璃 Slider：圆形玻璃滑块 -->
-                    <!-- 液体玻璃 Slider：Minimum/Maximum/Value 均继承自 WPF Slider，可直接设置 -->
-                    <control:LiquidGlassSlider BackdropVisual="{Binding ElementName=ContentRoot}"
-                                               Minimum="0"
-                                               Maximum="100"
-                                               Value="50"
-                                               Margin="0,4" />
 
-                    <!--液体玻璃 Border：样式提供默认尺寸/圆角，玻璃层由控件类在代码中构建-->
-                    <control:LiquidGlassBorder Style="{StaticResource LiquidGlassBorderStyle}"
-                                               BackdropVisual="{Binding ElementName=ContentRoot}"
-                                               Margin="0,0,0,8">
-                        <control:LiquidGlassBorder.GlassContent>
-                            <TextBlock Text="液体玻璃 Border"
-                                       Style="{StaticResource LiquidGlassTextBlockStyle}"
-                                       HorizontalAlignment="Center"
-                                       VerticalAlignment="Center" />
-                        </control:LiquidGlassBorder.GlassContent>
-                    </control:LiquidGlassBorder>
+                        <!--液体玻璃 PasswordBox：点击右侧眼睛显示密码，鼠标再次移入回归暗文-->
+                        <control:LiquidGlassPasswordBox Watermark="液体玻璃密码框"
+                                                        BackdropVisual="{Binding ElementName=ContentRoot}"
+                                                        Margin="0,0,0,8" />
 
-                    <!--液体玻璃 GroupBox：Header 浮在左上角，内容居中-->
-                    <control:LiquidGlassGroupBox Header="液体玻璃分组框"
-                                                 BackdropVisual="{Binding ElementName=ContentRoot}"
-                                                 Margin="0,0,0,8"
-                                                 HorizontalContentAlignment="Center"
-                                                 VerticalContentAlignment="Center">
-                        <StackPanel HorizontalAlignment="Center"
-                                    VerticalAlignment="Center">
-                            <TextBlock Text="GroupBox 内容区域" />
-                            <TextBlock Text="背景点阵被玻璃边缘折射"
-                                       Margin="0,6,0,0" />
-                        </StackPanel>
-                    </control:LiquidGlassGroupBox>
-                </StackPanel>
+                        <!-- 液体玻璃 Slider：圆形玻璃滑块 -->
+                        <!-- 液体玻璃 Slider：Minimum/Maximum/Value 均继承自 WPF Slider，可直接设置 -->
+                        <control:LiquidGlassSlider BackdropVisual="{Binding ElementName=ContentRoot}"
+                                                   Minimum="0"
+                                                   Maximum="100"
+                                                   Value="50"
+                                                   Margin="0,4" />
+
+                        <!--液体玻璃 Border：样式提供默认尺寸/圆角，玻璃层由控件类在代码中构建-->
+                        <control:LiquidGlassBorder Style="{StaticResource LiquidGlassBorderStyle}"
+                                                   BackdropVisual="{Binding ElementName=ContentRoot}"
+                                                   Margin="0,0,0,8">
+                            <control:LiquidGlassBorder.GlassContent>
+                                <TextBlock Text="液体玻璃 Border"
+                                           Style="{StaticResource LiquidGlassTextBlockStyle}"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center" />
+                            </control:LiquidGlassBorder.GlassContent>
+                        </control:LiquidGlassBorder>
+
+                        <!--液体玻璃 GroupBox：Header 浮在左上角，内容居中-->
+                        <control:LiquidGlassGroupBox Header="液体玻璃分组框"
+                                                     BackdropVisual="{Binding ElementName=ContentRoot}"
+                                                     Margin="0,0,0,8"
+                                                     HorizontalContentAlignment="Center"
+                                                     VerticalContentAlignment="Center">
+                            <StackPanel HorizontalAlignment="Center"
+                                        VerticalAlignment="Center">
+                                <TextBlock Text="GroupBox 内容区域" />
+                                <TextBlock Text="背景点阵被玻璃边缘折射"
+                                           Margin="0,6,0,0" />
+                            </StackPanel>
+                        </control:LiquidGlassGroupBox>
+                    </StackPanel>
+                </ScrollViewer>
             </control:LiquidGlassTabItem>
             <control:LiquidGlassTabItem Header="集合控件">
-                <StackPanel>
-                    <control:LiquidGlassComboBox BackdropVisual="{Binding ElementName=ContentRoot}"
-                                                 SelectedIndex="0"
-                                                 Margin="0,0,0,8">
-                        <ComboBoxItem Content="玻璃选项一" />
-                        <ComboBoxItem Content="玻璃选项二" />
-                        <ComboBoxItem Content="玻璃选项三" />
-                    </control:LiquidGlassComboBox>
+                <ScrollViewer>
+                    <StackPanel>
+                        <control:LiquidGlassComboBox BackdropVisual="{Binding ElementName=ContentRoot}"
+                                                     SelectedIndex="0"
+                                                     Margin="0,0,0,8">
+                            <ComboBoxItem Content="玻璃选项一" />
+                            <ComboBoxItem Content="玻璃选项二" />
+                            <ComboBoxItem Content="玻璃选项三" />
+                        </control:LiquidGlassComboBox>
 
-                    <!--液体玻璃 ListBox：项显示在玻璃面板内，支持滚动-->
-                    <control:LiquidGlassListBox BackdropVisual="{Binding ElementName=ContentRoot}"
-                                                Margin="0,0,0,8"
-                                                SelectedIndex="0">
-                        <control:LiquidGlassListBoxItem Content="玻璃列表项 一" />
-                        <control:LiquidGlassListBoxItem Content="玻璃列表项 二" />
-                        <control:LiquidGlassListBoxItem Content="玻璃列表项 三" />
-                        <control:LiquidGlassListBoxItem Content="玻璃列表项 四" />
-                        <control:LiquidGlassListBoxItem Content="玻璃列表项 五" />
-                    </control:LiquidGlassListBox>
+                        <!--液体玻璃 ListBox：项显示在玻璃面板内，支持滚动-->
+                        <control:LiquidGlassListBox BackdropVisual="{Binding ElementName=ContentRoot}"
+                                                    Margin="0,0,0,8"
+                                                    SelectedIndex="0">
+                            <control:LiquidGlassListBoxItem Content="玻璃列表项 一" />
+                            <control:LiquidGlassListBoxItem Content="玻璃列表项 二" />
+                            <control:LiquidGlassListBoxItem Content="玻璃列表项 三" />
+                            <control:LiquidGlassListBoxItem Content="玻璃列表项 四" />
+                            <control:LiquidGlassListBoxItem Content="玻璃列表项 五" />
+                        </control:LiquidGlassListBox>
 
-                    <!--液体玻璃 ListView：GridView 多列表格视图-->
-                    <control:LiquidGlassListView BackdropVisual="{Binding ElementName=ContentRoot}"
-                                                 ItemsSource="{Binding GlassRows}"
-                                                 SelectedIndex="1"
-                                                 Margin="0,0,0,8">
-                        <ListView.View>
-                            <GridView ColumnHeaderContainerStyle="{StaticResource LiquidGlassColumnHeaderStyle}">
-                                <GridViewColumn Header="title1"
-                                                DisplayMemberBinding="{Binding Col1}"
-                                                Width="120" />
-                                <GridViewColumn Header="title2"
-                                                DisplayMemberBinding="{Binding Col2}"
-                                                Width="140" />
-                                <GridViewColumn Header="title3"
-                                                DisplayMemberBinding="{Binding Col3}"
-                                                Width="160" />
-                            </GridView>
-                        </ListView.View>
-                    </control:LiquidGlassListView>
+                        <!--液体玻璃 ListView：GridView 多列表格视图-->
+                        <control:LiquidGlassListView BackdropVisual="{Binding ElementName=ContentRoot}"
+                                                     ItemsSource="{Binding GlassRows}"
+                                                     SelectedIndex="1"
+                                                     Margin="0,0,0,8">
+                            <ListView.View>
+                                <GridView ColumnHeaderContainerStyle="{StaticResource LiquidGlassColumnHeaderStyle}">
+                                    <GridViewColumn Header="title1"
+                                                    DisplayMemberBinding="{Binding Col1}"
+                                                    Width="120" />
+                                    <GridViewColumn Header="title2"
+                                                    DisplayMemberBinding="{Binding Col2}"
+                                                    Width="140" />
+                                    <GridViewColumn Header="title3"
+                                                    DisplayMemberBinding="{Binding Col3}"
+                                                    Width="160" />
+                                </GridView>
+                            </ListView.View>
+                        </control:LiquidGlassListView>
 
-                    <!-- 液体玻璃 DataGrid：可编辑表格，双击单元格即可编辑 -->
-                    <control:LiquidGlassDataGrid BackdropVisual="{Binding ElementName=ContentRoot}"
-                                                 ItemsSource="{Binding GlassRows}"
-                                                 SelectedIndex="1"
-                                                 Margin="0,8,0,0">
-                        <DataGrid.Columns>
-                            <DataGridTextColumn Header="title1"
-                                                Binding="{Binding Col1, UpdateSourceTrigger=PropertyChanged}"
-                                                EditingElementStyle="{StaticResource LiquidGlassDataGridEditingTextBoxStyle}"
-                                                Width="120" />
-                            <DataGridTextColumn Header="title2"
-                                                Binding="{Binding Col2, UpdateSourceTrigger=PropertyChanged}"
-                                                EditingElementStyle="{StaticResource LiquidGlassDataGridEditingTextBoxStyle}"
-                                                Width="140" />
-                            <DataGridTextColumn Header="title3"
-                                                Binding="{Binding Col3, UpdateSourceTrigger=PropertyChanged}"
-                                                EditingElementStyle="{StaticResource LiquidGlassDataGridEditingTextBoxStyle}"
-                                                Width="160" />
-                        </DataGrid.Columns>
-                    </control:LiquidGlassDataGrid>
+                        <!-- 液体玻璃 DataGrid：可编辑表格，双击单元格即可编辑 -->
+                        <control:LiquidGlassDataGrid BackdropVisual="{Binding ElementName=ContentRoot}"
+                                                     ItemsSource="{Binding GlassRows}"
+                                                     SelectedIndex="1"
+                                                     Margin="0,8,0,0">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="title1"
+                                                    Binding="{Binding Col1, UpdateSourceTrigger=PropertyChanged}"
+                                                    EditingElementStyle="{StaticResource LiquidGlassDataGridEditingTextBoxStyle}"
+                                                    Width="120" />
+                                <DataGridTextColumn Header="title2"
+                                                    Binding="{Binding Col2, UpdateSourceTrigger=PropertyChanged}"
+                                                    EditingElementStyle="{StaticResource LiquidGlassDataGridEditingTextBoxStyle}"
+                                                    Width="140" />
+                                <DataGridTextColumn Header="title3"
+                                                    Binding="{Binding Col3, UpdateSourceTrigger=PropertyChanged}"
+                                                    EditingElementStyle="{StaticResource LiquidGlassDataGridEditingTextBoxStyle}"
+                                                    Width="160" />
+                            </DataGrid.Columns>
+                        </control:LiquidGlassDataGrid>
 
-                </StackPanel>
+                    </StackPanel>
+                </ScrollViewer>
             </control:LiquidGlassTabItem>
             <control:LiquidGlassTabItem Header="选项卡三">
                 <TextBlock Text="第三个选项卡的玻璃内容"

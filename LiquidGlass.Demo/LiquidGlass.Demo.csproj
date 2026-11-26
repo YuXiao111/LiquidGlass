@@ -6,7 +6,12 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>
+    <ApplicationIcon>LiquidGlass.ico</ApplicationIcon>
   </PropertyGroup>
+
+  <ItemGroup>
+    <Content Include="LiquidGlass.ico" />
+  </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\LiquidGlass\LiquidGlass.csproj" />

@@ -11,7 +11,8 @@
                            WindowBorderBrush="#305A6A9A"
                            WindowBorderThickness="1"
                            Icon="/LiquidGlass;component/Assets/Image/LiquidGlass.ico"
-                           TitleBarBackground="#05050A">
+                           TitleBarBackground="#05050A"
+                           WindowStartupLocation="CenterScreen">
     <Grid>
         <!-- 背景内容层：玻璃按钮背后的内容，需足够视觉辨识度以展示折射 -->
         <Grid x:Name="ContentRoot">

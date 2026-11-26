@@ -4,6 +4,7 @@
         <ResourceDictionary Source="/LiquidGlass;component/Styles/ScrollBarStyle.xaml" />
         <ResourceDictionary Source="/LiquidGlass;component/Styles/ButtonStyle.xaml" />
         <ResourceDictionary Source="/LiquidGlass;component/Styles/CheckBoxStyle.xaml" />
+        <ResourceDictionary Source="/LiquidGlass;component/Styles/RadioButtonStyle.xaml" />
         <ResourceDictionary Source="/LiquidGlass;component/Styles/ComboBoxStyle.xaml" />
         <ResourceDictionary Source="/LiquidGlass;component/Styles/TextStyle.xaml" />
         <ResourceDictionary Source="/LiquidGlass;component/Styles/BorderStyle.xaml" />

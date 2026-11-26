@@ -12,7 +12,7 @@
                 Style="{StaticResource WindowBlur}"
                 NonClientAreaBackground="#E8F5E9"
                 WindowState="Maximized"
-                WindowStyle="None">
+                WindowStyle="None" Opacity="0.8">
     <Grid>
         <Grid.Background>
             <RadialGradientBrush GradientOrigin="0.5,0"
@@ -43,10 +43,19 @@
             <Grid x:Name="LeftDashHost"
                   Grid.Column="0"
                   Height="96"
-                  VerticalAlignment="Top">
+                  VerticalAlignment="Top"
+                  RenderTransformOrigin="0.5,0.5">
+                <Grid.RenderTransform>
+                    <TransformGroup>
+                        <ScaleTransform />
+                        <SkewTransform />
+                        <RotateTransform Angle="180" />
+                        <TranslateTransform />
+                    </TransformGroup>
+                </Grid.RenderTransform>
                 <Line X1="0"
                       Y1="62"
-                      X2="{Binding ActualWidth, ElementName=LeftDashHost}"
+                      X2="{Binding ActualWidth, ElementName=RightDashHost}"
                       Y2="62"
                       Stroke="#D6F6FF"
                       StrokeThickness="1.4"
@@ -54,16 +63,16 @@
                       Opacity="0.9"
                       HorizontalAlignment="Left"
                       VerticalAlignment="Top" />
-                <Path Data="M 0,30 L 60,0"
+                <Path Data="M 0,0 L 60,30"
                       Width="60"
                       Height="30"
                       Stretch="None"
                       Stroke="#D6F6FF"
                       StrokeThickness="1.4"
                       Opacity="0.9"
-                      HorizontalAlignment="Right"
+                      HorizontalAlignment="Left"
                       VerticalAlignment="Top"
-                      Margin="0,32,-16,0" />
+                      Margin="-16,32,0,0" />
             </Grid>
 
             <!-- 中间：梯形标题牌 -->
@@ -122,13 +131,24 @@
             </Grid>
 
             <!-- 右侧：与左侧镜像 -->
+     
+
             <Grid x:Name="RightDashHost"
                   Grid.Column="2"
                   Height="96"
-                  VerticalAlignment="Top">
+                  VerticalAlignment="Top"
+                  RenderTransformOrigin="0.5,0.5">
+                <Grid.RenderTransform>
+                    <TransformGroup>
+                        <ScaleTransform />
+                        <SkewTransform />
+                        <RotateTransform Angle="180" />
+                        <TranslateTransform />
+                    </TransformGroup>
+                </Grid.RenderTransform>
                 <Line X1="0"
                       Y1="62"
-                      X2="{Binding ActualWidth, ElementName=RightDashHost}"
+                      X2="{Binding ActualWidth, ElementName=LeftDashHost}"
                       Y2="62"
                       Stroke="#D6F6FF"
                       StrokeThickness="1.4"
@@ -136,16 +156,16 @@
                       Opacity="0.9"
                       HorizontalAlignment="Left"
                       VerticalAlignment="Top" />
-                <Path Data="M 0,0 L 60,30"
+                <Path Data="M 0,30 L 60,0"
                       Width="60"
                       Height="30"
                       Stretch="None"
                       Stroke="#D6F6FF"
                       StrokeThickness="1.4"
                       Opacity="0.9"
-                      HorizontalAlignment="Left"
+                      HorizontalAlignment="Right"
                       VerticalAlignment="Top"
-                      Margin="-16,32,0,0" />
+                      Margin="0,32,-16,0" />
             </Grid>
         </Grid>
     </Grid>
